@@ -30,7 +30,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#1E1E24] mb-3.5">
+            <h3 className="font-serif text-sm font-bold text-[#1E1E24] mb-3.5">
               Quick Links
             </h3>
             <ul className="space-y-2 text-sm">
@@ -80,7 +80,7 @@ export function Footer() {
 
           {/* Calculators & Apps */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#1E1E24] mb-3.5">
+            <h3 className="font-serif text-sm font-bold text-[#1E1E24] mb-3.5">
               Calculators
             </h3>
             <ul className="space-y-2 text-sm mb-5">
@@ -132,7 +132,7 @@ export function Footer() {
 
           {/* Contact Us */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#1E1E24] mb-3.5">
+            <h3 className="font-serif text-sm font-bold text-[#1E1E24] mb-3.5">
               Contact Us
             </h3>
             <div className="space-y-3 text-sm">

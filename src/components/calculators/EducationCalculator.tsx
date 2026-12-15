@@ -64,7 +64,7 @@ export function EducationCalculator() {
         <div className="lg:col-span-5 bg-white rounded-2xl border border-gray-200/90 p-6 shadow-sm space-y-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-xl font-bold text-[#1E1E24]">Education Planner</h2>
+              <h2 className="font-serif text-xl font-bold text-[#1E1E24]">Education Planner</h2>
               <p className="text-xs text-[#606062] mt-1">
                 Estimate inflation-adjusted higher education expenses and monthly SIP required.
               </p>
@@ -210,7 +210,7 @@ export function EducationCalculator() {
 
           {/* Breakdown Donut */}
           <div className="bg-white rounded-2xl border border-gray-200/90 p-6 shadow-sm">
-            <h3 className="text-sm font-bold text-[#1E1E24] mb-4">
+            <h3 className="font-serif text-base font-bold text-[#1E1E24] mb-4">
               Funding Breakdown at College Entry (Age {safeCollegeAge})
             </h3>
             <DonutChart
@@ -234,7 +234,7 @@ export function EducationCalculator() {
           {/* Year-by-Year College Fee Schedule */}
           <div className="bg-white rounded-2xl border border-gray-200/90 overflow-hidden shadow-sm">
             <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#1E1E24]">
+              <h3 className="font-serif text-base font-bold text-[#1E1E24]">
                 Projected Annual College Costs ({inflationRate}% Inflation)
               </h3>
               <span className="text-xs font-semibold text-[#606062]">

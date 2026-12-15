@@ -35,7 +35,7 @@ export function SIPCalculator() {
         <div className="lg:col-span-5 bg-white rounded-2xl border border-gray-200/90 p-6 shadow-sm space-y-6">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-xl font-bold text-[#1E1E24]">SIP Parameters</h2>
+              <h2 className="font-serif text-xl font-bold text-[#1E1E24]">SIP Parameters</h2>
               <p className="text-xs text-[#606062] mt-1">
                 See how much wealth you can create by making regular monthly investments.
               </p>
@@ -151,7 +151,9 @@ export function SIPCalculator() {
 
           {/* Donut Breakdown */}
           <div className="bg-white rounded-2xl border border-gray-200/90 p-6 shadow-sm">
-            <h3 className="text-sm font-bold text-[#1E1E24] mb-4">Invested vs. Wealth Gained</h3>
+            <h3 className="font-serif text-base font-bold text-[#1E1E24] mb-4">
+              Invested vs. Wealth Gained
+            </h3>
             <DonutChart
               centerLabel="Total Value"
               centerValue={result.futureValue}
@@ -164,7 +166,7 @@ export function SIPCalculator() {
 
           {/* Growth Trajectory */}
           <div className="bg-white rounded-2xl border border-gray-200/90 p-6 shadow-sm">
-            <h3 className="text-sm font-bold text-[#1E1E24] mb-4">
+            <h3 className="font-serif text-base font-bold text-[#1E1E24] mb-4">
               Year-by-Year Wealth Trajectory
             </h3>
             <GrowthChart
@@ -189,7 +191,7 @@ export function SIPCalculator() {
           className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
         >
           <div>
-            <h3 className="text-sm font-bold text-[#1E1E24]">Year-by-Year SIP Schedule</h3>
+            <h3 className="font-serif text-base font-bold text-[#1E1E24]">Year-by-Year SIP Schedule</h3>
             <p className="text-xs text-[#606062]">
               Detailed breakdown of cumulative investment and compounding value across {years} years
             </p>

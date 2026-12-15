@@ -81,7 +81,7 @@ export function RetirementCalculator() {
       <div className="lg:col-span-5 bg-white rounded-2xl border border-gray-200/90 p-6 shadow-sm space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-[#1E1E24]">Retirement Inputs</h2>
+            <h2 className="font-serif text-xl font-bold text-[#1E1E24]">Retirement Inputs</h2>
             <p className="text-xs text-[#606062] mt-1">
               Plan sufficient savings to sustain your post-retirement household expenses.
             </p>
@@ -307,7 +307,7 @@ export function RetirementCalculator() {
 
         {/* Accumulation Chart */}
         <div className="bg-white rounded-2xl border border-gray-200/90 p-6 shadow-sm">
-          <h3 className="text-sm font-bold text-[#1E1E24] mb-4">
+          <h3 className="font-serif text-base font-bold text-[#1E1E24] mb-4">
             Corpus Accumulation vs. Target Requirement
           </h3>
           <GrowthChart

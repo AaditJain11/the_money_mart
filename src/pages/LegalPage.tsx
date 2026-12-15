@@ -43,7 +43,7 @@ export function LegalPage({ kind }: { kind: LegalDocKind }) {
                 </div>
 
                 <div className="bg-[#FAFAFB] border border-gray-200/80 rounded-2xl p-6 space-y-2">
-                  <h2 className="text-base font-bold text-[#1E1E24]">Registrations</h2>
+                  <h2 className="font-serif text-base font-bold text-[#1E1E24]">Registrations</h2>
                   {REGISTRATIONS.map((r) => (
                     <p key={r} className="font-medium text-[#1E1E24]">
                       {r}
@@ -52,7 +52,7 @@ export function LegalPage({ kind }: { kind: LegalDocKind }) {
                 </div>
 
                 <div className="bg-white border border-gray-200/90 rounded-2xl p-6 space-y-3">
-                  <h2 className="text-base font-bold text-[#1E1E24]">
+                  <h2 className="font-serif text-base font-bold text-[#1E1E24]">
                     Grievance &amp; Compliance Officer
                   </h2>
                   <p>
@@ -72,7 +72,7 @@ export function LegalPage({ kind }: { kind: LegalDocKind }) {
 
                 <div className="bg-white border border-gray-200/90 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-base font-bold text-[#1E1E24]">
+                    <h2 className="font-serif text-base font-bold text-[#1E1E24]">
                       Scheme Wise Trail Commission
                     </h2>
                     <p className="text-xs text-[#606062] mt-1">
@@ -134,7 +134,7 @@ export function LegalPage({ kind }: { kind: LegalDocKind }) {
                   disclosures required by government, judicial, or regulatory bodies.
                 </p>
                 <div>
-                  <h2 className="text-base font-bold text-[#1E1E24] mb-2">What We Collect</h2>
+                  <h2 className="font-serif text-base font-bold text-[#1E1E24] mb-2">What We Collect</h2>
                   <ul className="list-disc pl-5 space-y-1">
                     <li>Name and contact details</li>
                     <li>
@@ -146,7 +146,7 @@ export function LegalPage({ kind }: { kind: LegalDocKind }) {
                   </ul>
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[#1E1E24] mb-2">
+                  <h2 className="font-serif text-base font-bold text-[#1E1E24] mb-2">
                     How We Use Information
                   </h2>
                   <ul className="list-disc pl-5 space-y-1">
@@ -160,7 +160,7 @@ export function LegalPage({ kind }: { kind: LegalDocKind }) {
                   </p>
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[#1E1E24] mb-2">Data Security</h2>
+                  <h2 className="font-serif text-base font-bold text-[#1E1E24] mb-2">Data Security</h2>
                   <p>
                     Passwords are one-way encrypted, communications with mutual fund companies and
                     service providers use 256-bit encryption, and records are backed up to preserve
@@ -207,7 +207,7 @@ export function LegalPage({ kind }: { kind: LegalDocKind }) {
 
           <aside className="lg:col-span-4">
             <div className="bg-[#F7F7F9] rounded-2xl border border-gray-200/80 p-6">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#1E1E24] mb-4">
+              <h3 className="font-serif text-sm font-bold text-[#1E1E24] mb-4">
                 Compliance Pages
               </h3>
               <nav className="space-y-1.5">

@@ -277,7 +277,7 @@ export function ThreeBucketCalculator() {
           <span className="text-xs font-bold uppercase tracking-wider text-[#EC268F]">
             Retirement Planning Toolkit
           </span>
-          <h2 className="text-lg font-extrabold text-[#1E1E24]">3 Bucket Strategy Calculator</h2>
+          <h2 className="font-serif text-xl font-bold text-[#1E1E24]">3 Bucket Strategy Calculator</h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -345,7 +345,7 @@ export function ThreeBucketCalculator() {
         <div className="lg:col-span-5 space-y-5">
           {/* Client Profile */}
           <div className="bg-white rounded-xl border border-gray-200/90 p-5 shadow-xs space-y-4">
-            <h3 className="text-sm font-bold text-[#1E1E24] border-b border-gray-100 pb-2.5">
+            <h3 className="font-serif text-base font-bold text-[#1E1E24] border-b border-gray-100 pb-2.5">
               Client Profile
             </h3>
             <div className="grid grid-cols-2 gap-3">
@@ -396,7 +396,9 @@ export function ThreeBucketCalculator() {
           {/* Bucket Returns & Allocation */}
           <div className="bg-white rounded-xl border border-gray-200/90 p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
-              <h3 className="text-sm font-bold text-[#1E1E24]">Bucket Returns &amp; Allocation</h3>
+              <h3 className="font-serif text-base font-bold text-[#1E1E24]">
+                Bucket Returns &amp; Allocation
+              </h3>
               <button
                 type="button"
                 onClick={handleEqualSplit}
@@ -495,7 +497,7 @@ export function ThreeBucketCalculator() {
 
           {/* Supplementary / Gig Income & Target Longevity */}
           <div className="bg-white rounded-xl border border-gray-200/90 p-5 shadow-xs space-y-4">
-            <h3 className="text-sm font-bold text-[#1E1E24] border-b border-gray-100 pb-2.5">
+            <h3 className="font-serif text-base font-bold text-[#1E1E24] border-b border-gray-100 pb-2.5">
               Supplementary / Gig Income &amp; Horizon
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -546,7 +548,7 @@ export function ThreeBucketCalculator() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-white/85 block">
                   3-Bucket Retirement Projection
                 </span>
-                <h3 className="text-2xl font-extrabold">
+                <h3 className="font-serif text-2xl font-bold">
                   Enter Your Numbers to Stress-Test Retirement Longevity
                 </h3>
                 <p className="text-sm text-white/90 max-w-xl">
@@ -652,7 +654,7 @@ export function ThreeBucketCalculator() {
           {/* Goal vs. Reality */}
           {hasSimulation && numericInputs.targetYears > 0 && (
             <div className="bg-white rounded-xl border border-gray-200/90 p-6 shadow-xs space-y-4">
-              <h3 className="text-base font-bold text-[#1E1E24]">
+              <h3 className="font-serif text-lg font-bold text-[#1E1E24]">
                 Goal vs. Reality (Target {numericInputs.targetYears} Years)
               </h3>
 
@@ -758,7 +760,7 @@ export function ThreeBucketCalculator() {
           {/* Per-Bucket Details Table */}
           <div className="bg-white rounded-xl border border-gray-200/90 overflow-hidden shadow-xs">
             <div className="px-5 py-3.5 border-b border-gray-100">
-              <h3 className="text-sm font-bold text-[#1E1E24]">Per-Bucket Details</h3>
+              <h3 className="font-serif text-base font-bold text-[#1E1E24]">Per-Bucket Details</h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
@@ -804,7 +806,7 @@ export function ThreeBucketCalculator() {
       {hasSimulation && (
         <div className="space-y-3">
           <div>
-            <h3 className="text-base font-bold text-[#1E1E24]">Month-by-Month Schedules</h3>
+            <h3 className="font-serif text-lg font-bold text-[#1E1E24]">Month-by-Month Schedules</h3>
             <p className="text-xs text-[#606062] mt-0.5">
               Expand any bucket to inspect exact future value, inflation-adjusted withdrawal, and
               remaining balance by month.

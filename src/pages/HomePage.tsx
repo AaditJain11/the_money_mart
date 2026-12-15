@@ -32,10 +32,9 @@ export function HomePage() {
                   Investing with a Conscience · Since 2006
                 </div>
 
-                <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.1rem] font-bold text-[#1E1E24] leading-[1.1] tracking-tight">
-                  Wealth Deserves Thought.{' '}
-                  <span className="text-[#EC268F]">Deep, Disciplined</span> Thought—Before
-                  Deploying or Distributing It.
+                <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.1rem] font-bold text-[#1E1E24] leading-[1.12] tracking-tight">
+                  Empowering people to make{' '}
+                  <span className="text-[#EC268F]">informed decisions.</span>
                 </h1>
 
                 <p className="text-sm sm:text-base text-[#606062] leading-relaxed max-w-lg">

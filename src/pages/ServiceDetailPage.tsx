@@ -167,7 +167,7 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
                   key={sec.heading}
                   className="bg-[#FAFAFB] rounded-xl border border-gray-200/80 p-5"
                 >
-                  <h2 className="text-base font-bold text-[#1E1E24] mb-3">{sec.heading}</h2>
+                  <h2 className="font-serif text-base font-bold text-[#1E1E24] mb-3">{sec.heading}</h2>
                   <ul className="space-y-2">
                     {sec.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-2 text-sm text-[#606062]">
@@ -183,7 +183,7 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
             {content.calculatorCta && (
               <div className="bg-[#FDF2F8] border border-[#EC268F]/20 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-bold text-[#1E1E24]">Plan Your Mutual Fund SIP</h3>
+                  <h3 className="font-serif text-base font-bold text-[#1E1E24]">Plan Your Mutual Fund SIP</h3>
                   <p className="text-xs text-[#606062] mt-0.5">
                     Visualize compounding across your chosen horizon.
                   </p>
@@ -201,7 +201,7 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
 
           <aside className="lg:col-span-4 space-y-5">
             <div className="bg-[#F7F7F9] rounded-xl border border-gray-200/80 p-5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#1E1E24] mb-3">
+              <h3 className="font-serif text-sm font-bold text-[#1E1E24] mb-3">
                 All Services
               </h3>
               <nav className="space-y-1.5">
@@ -225,7 +225,7 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
             </div>
 
             <div className="bg-white rounded-xl border border-gray-200/90 p-5 space-y-3">
-              <h3 className="text-sm font-bold text-[#1E1E24]">Need Guidance?</h3>
+              <h3 className="font-serif text-base font-bold text-[#1E1E24]">Need Guidance?</h3>
               <p className="text-xs text-[#606062]">
                 Connect with our Lower Parel or Santacruz team.
               </p>
