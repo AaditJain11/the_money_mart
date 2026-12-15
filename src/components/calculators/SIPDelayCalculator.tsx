@@ -123,7 +123,7 @@ export function SIPDelayCalculator() {
                 <AlertTriangle className="w-4 h-4" />
                 Total Cost of {safeDelay}-Month Delay
               </span>
-              <p className="text-3xl sm:text-4xl font-extrabold tabular-nums mt-2">
+              <p className="text-3xl sm:text-4xl font-bold tabular-nums mt-2">
                 {formatINR(result.costOfDelay)}
               </p>
               <p className="text-xs sm:text-sm text-white/90 mt-2">
@@ -143,7 +143,7 @@ export function SIPDelayCalculator() {
             <span className="inline-block px-2.5 py-1 rounded-md bg-[#FDF2F8] text-[#EC268F] text-xs font-bold">
               If Started Today
             </span>
-            <p className="text-2xl font-extrabold text-[#1E1E24] tabular-nums mt-3">
+            <p className="text-2xl font-bold text-[#1E1E24] tabular-nums mt-3">
               {formatINR(result.futureValueToday)}
             </p>
             <div className="mt-3 pt-3 border-t border-gray-100 space-y-1 text-xs text-[#606062] tabular-nums">
@@ -164,7 +164,7 @@ export function SIPDelayCalculator() {
             <span className="inline-block px-2.5 py-1 rounded-md bg-gray-100 text-[#606062] text-xs font-bold">
               If Delayed by {safeDelay} Months
             </span>
-            <p className="text-2xl font-extrabold text-[#606062] tabular-nums mt-3">
+            <p className="text-2xl font-bold text-[#606062] tabular-nums mt-3">
               {formatINR(result.futureValueDelayed)}
             </p>
             <div className="mt-3 pt-3 border-t border-gray-100 space-y-1 text-xs text-[#606062] tabular-nums">

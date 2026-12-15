@@ -172,7 +172,7 @@ export function EducationCalculator() {
                 <GraduationCap className="w-4 h-4" />
                 Monthly SIP Required
               </span>
-              <p className="text-3xl font-extrabold tabular-nums mt-2">
+              <p className="text-3xl font-bold tabular-nums mt-2">
                 {formatINR(result.monthlySIPRequired)}
                 <span className="text-sm font-medium text-white/85">/mo</span>
               </p>
@@ -186,7 +186,7 @@ export function EducationCalculator() {
               <span className="text-xs font-semibold uppercase tracking-wider text-[#606062]">
                 Corpus Needed @ Age {safeCollegeAge}
               </span>
-              <p className="text-3xl font-extrabold text-[#1E1E24] tabular-nums mt-2">
+              <p className="text-3xl font-bold text-[#1E1E24] tabular-nums mt-2">
                 {formatINR(result.corpusNeededAtCollegeStart)}
               </p>
               <p className="text-xs text-[#606062] mt-2">

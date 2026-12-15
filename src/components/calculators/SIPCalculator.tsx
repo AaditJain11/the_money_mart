@@ -116,7 +116,7 @@ export function SIPCalculator() {
               <span className="text-xs font-medium uppercase tracking-wider text-white/85">
                 Projected Corpus
               </span>
-              <p className="text-2xl font-extrabold tabular-nums mt-1.5">
+              <p className="text-2xl font-bold tabular-nums mt-1.5">
                 {formatINR(result.futureValue)}
               </p>
               <span className="text-xs text-white/85 mt-1 inline-block">

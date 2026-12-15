@@ -59,7 +59,7 @@ export function DonutChart({ segments, centerLabel, centerValue }: DonutChartPro
           <span className="text-[11px] font-medium uppercase tracking-wider text-[#606062]">
             {centerLabel}
           </span>
-          <span className="text-base font-extrabold text-[#1E1E24] tabular-nums mt-0.5">
+          <span className="text-base font-bold text-[#1E1E24] tabular-nums mt-0.5">
             {formatINRCompact(centerValue)}
           </span>
         </div>

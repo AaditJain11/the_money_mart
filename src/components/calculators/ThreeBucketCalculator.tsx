@@ -571,7 +571,7 @@ export function ThreeBucketCalculator() {
                     <span className="text-xs font-semibold uppercase tracking-wider text-white/85">
                       With 3-Bucket Strategy
                     </span>
-                    <p className="text-3xl sm:text-4xl font-extrabold tabular-nums mt-1">
+                    <p className="text-3xl sm:text-4xl font-bold tabular-nums mt-1">
                       {result.totalYears.toFixed(1)} yrs
                     </p>
                     <span className="text-xs text-white/85">
@@ -641,7 +641,7 @@ export function ThreeBucketCalculator() {
                       <span className="text-[11px] font-semibold text-[#606062] block">
                         {b.shortLabel}
                       </span>
-                      <span className="text-base font-extrabold tabular-nums mt-0.5 block">
+                      <span className="text-base font-bold tabular-nums mt-0.5 block">
                         {formatINR(b.allocationAmount)}
                       </span>
                     </div>
@@ -663,7 +663,7 @@ export function ThreeBucketCalculator() {
                   <span className="text-[11px] font-semibold text-[#606062]">
                     Original Accumulated Corpus
                   </span>
-                  <p className="text-lg font-extrabold text-[#1E1E24] tabular-nums mt-1">
+                  <p className="text-lg font-bold text-[#1E1E24] tabular-nums mt-1">
                     {formatINR(numericInputs.investableCorpus)}
                   </p>
                   <span className="text-[11px] text-[#606062] block mt-0.5">
@@ -675,7 +675,7 @@ export function ThreeBucketCalculator() {
                   <span className="text-[11px] font-semibold text-[#606062]">
                     Corpus Needed for {numericInputs.targetYears} yrs
                   </span>
-                  <p className="text-lg font-extrabold text-[#1E1E24] tabular-nums mt-1">
+                  <p className="text-lg font-bold text-[#1E1E24] tabular-nums mt-1">
                     {formatINR(result.corpusNeededForTarget)}
                   </p>
                   <span className="text-[11px] text-[#606062] block mt-0.5">
@@ -698,7 +698,7 @@ export function ThreeBucketCalculator() {
                     {result.isSurplus ? 'Surplus' : 'Deficit'}
                   </span>
                   <p
-                    className={`text-lg font-extrabold tabular-nums mt-1 ${
+                    className={`text-lg font-bold tabular-nums mt-1 ${
                       result.isSurplus ? 'text-emerald-700' : 'text-red-700'
                     }`}
                   >
@@ -733,7 +733,7 @@ export function ThreeBucketCalculator() {
                         Lumpsum today (grows {numericInputs.bucket3Return.toFixed(1)}% p.a. for{' '}
                         {result.yearsToRetirement} yrs)
                       </span>
-                      <p className="text-base font-extrabold text-[#1E1E24] tabular-nums mt-1">
+                      <p className="text-base font-bold text-[#1E1E24] tabular-nums mt-1">
                         {formatINR(result.deficitLumpSumToday)}
                       </p>
                       <span className="text-[11px] text-[#606062]">
@@ -744,7 +744,7 @@ export function ThreeBucketCalculator() {
                       <span className="text-[11px] text-[#606062] block">
                         Monthly SIP (for {Math.max(12, result.yearsToRetirement * 12)} months)
                       </span>
-                      <p className="text-base font-extrabold text-[#EC268F] tabular-nums mt-1">
+                      <p className="text-base font-bold text-[#EC268F] tabular-nums mt-1">
                         {formatINR(result.deficitMonthlySIP)}
                       </p>
                       <span className="text-[11px] text-[#606062]">

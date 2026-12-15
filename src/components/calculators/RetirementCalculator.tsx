@@ -213,7 +213,7 @@ export function RetirementCalculator() {
             <span className="text-xs font-medium uppercase tracking-wider text-white/85">
               Target Retirement Corpus (Age {safeRetAge})
             </span>
-            <p className="text-3xl font-extrabold tabular-nums mt-1.5">
+            <p className="text-3xl font-bold tabular-nums mt-1.5">
               {formatINR(result.corpusRequired)}
             </p>
             <p className="text-xs text-white/90 mt-2">
@@ -226,7 +226,7 @@ export function RetirementCalculator() {
             <span className="text-xs font-semibold uppercase tracking-wider text-[#606062]">
               Projected Corpus From Current Plan
             </span>
-            <p className="text-3xl font-extrabold text-[#1E1E24] tabular-nums mt-1.5">
+            <p className="text-3xl font-bold text-[#1E1E24] tabular-nums mt-1.5">
               {formatINR(result.projectedCorpus)}
             </p>
             <div className="mt-3">
@@ -254,7 +254,7 @@ export function RetirementCalculator() {
               </div>
               <p className="text-sm text-[#1E1E24]">
                 Add an extra monthly SIP of{' '}
-                <span className="font-extrabold text-[#EC268F]">
+                <span className="font-bold text-[#EC268F]">
                   {formatINR(result.additionalMonthlySIPRequired)}
                 </span>{' '}
                 (total {formatINR(result.totalMonthlySavingsRequired)}/mo) or invest a lump sum of{' '}
