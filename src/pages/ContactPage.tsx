@@ -36,7 +36,7 @@ export function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             {/* Offices */}
             <div className="space-y-4">
-              <h2 className="text-xl font-extrabold text-[#1E1E24]">Our Mumbai Offices</h2>
+              <h2 className="font-serif text-xl font-bold text-[#1E1E24]">Our Mumbai Offices</h2>
               {OFFICES.map((office) => (
                 <div
                   key={office.name}
@@ -89,7 +89,7 @@ export function ContactPage() {
 
             {/* Leadership Direct Contacts */}
             <div className="bg-white rounded-2xl border border-gray-200/90 p-6 space-y-4">
-              <h2 className="text-lg font-extrabold text-[#1E1E24]">Leadership Contacts</h2>
+              <h2 className="font-serif text-lg font-bold text-[#1E1E24]">Leadership Contacts</h2>
               <div className="space-y-3">
                 {LEADERSHIP_CONTACTS.map((c) => (
                   <div
@@ -147,8 +147,8 @@ export function ContactPage() {
 
           {/* Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl border border-gray-200/90 shadow-sm p-7 sm:p-9">
-              <h2 className="text-2xl font-extrabold text-[#1E1E24]">Send Us a Message</h2>
+            <div className="bg-white rounded-2xl border border-gray-200/90 shadow-sm p-7 sm:p-9">
+              <h2 className="font-serif text-2xl font-bold text-[#1E1E24]">Send Us a Message</h2>
               <p className="text-sm text-[#606062] mt-1 mb-6">
                 Share your financial goals or query and a member of our team will get back to you.
               </p>

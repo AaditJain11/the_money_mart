@@ -2,7 +2,8 @@
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, Cambria, "Times New Roman", serif;
+  --font-display: "Libre Baskerville", Georgia, Cambria, "Times New Roman", serif;
   --color-brand-magenta: #EC268F;
   --color-brand-magenta-dark: #CE1B7A;
   --color-brand-magenta-light: #FDF2F8;
@@ -20,13 +21,119 @@
     color: #1e1e24;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3, .font-editorial {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Scroll Reveal */
+.tmm-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.tmm-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle architectural bento hover lift */
+.bento-card {
+  transition:
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -14px rgba(30, 30, 36, 0.12);
+}
+
+/* Live SVG path & pulse animations */
+@keyframes tmm-draw-line {
+  0% {
+    stroke-dashoffset: 420;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tmm-flow-dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes tmm-ken-burns {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes tmm-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.animate-draw-line {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: tmm-draw-line 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 5 5;
+  animation: tmm-flow-dash 1.4s linear infinite;
+}
+
+.animate-ken-burns {
+  animation: tmm-ken-burns 18s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: tmm-pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmm-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-draw-line,
+  .animate-flow-dash,
+  .animate-ken-burns,
+  .animate-pulse-ring {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .bento-card:hover {
+    transform: none;
+  }
 }
 
 /* Custom Brand Range Slider (Light Mode — Magenta & Slate) */

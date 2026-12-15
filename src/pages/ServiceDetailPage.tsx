@@ -44,7 +44,7 @@ const SERVICE_CONTENT: Record<ServiceSlug, ServiceDetailConfig> = {
     badge: 'Family Protection',
     title: 'Life Insurance',
     subtitle: 'Safeguarding your dependents against life’s uncertainties.',
-    image: '/images/education-planning.jpg',
+    image: '/images/bento-family.jpg',
     summary:
       'Life insurance pays a defined benefit to your nominees upon covered events—protecting liabilities, income replacement, and retirement milestones.',
     sections: [
@@ -67,7 +67,7 @@ const SERVICE_CONTENT: Record<ServiceSlug, ServiceDetailConfig> = {
     badge: 'Asset & Liability Shield',
     title: 'General Insurance',
     subtitle: 'Comprehensive annual protection for health, property, motor, and travel.',
-    image: '/images/expertise-advisory.jpg',
+    image: '/images/bento-family.jpg',
     summary:
       'General insurance shields individuals and businesses against medical expenses, property loss, accidents, and third-party liabilities.',
     sections: [
@@ -94,7 +94,7 @@ const SERVICE_CONTENT: Record<ServiceSlug, ServiceDetailConfig> = {
     badge: 'Capital Markets & APMI PMS',
     title: 'Direct Equity & PMS',
     subtitle: 'Research-backed participation across NSE & BSE primary and secondary markets.',
-    image: '/images/expertise-advisory.jpg',
+    image: '/images/bento-desk.jpg',
     summary:
       'Long-term equity participation helps outpace inflation when paired with patience and disciplined asset allocation rather than reacting to daily volatility.',
     sections: [
@@ -113,7 +113,7 @@ const SERVICE_CONTENT: Record<ServiceSlug, ServiceDetailConfig> = {
     badge: 'Predictable Yield',
     title: 'Deposits & Fixed Income',
     subtitle: 'Fixed-rate instruments for conservative capital preservation and steady income.',
-    image: '/images/hero-wealth.jpg',
+    image: '/images/bento-lounge.jpg',
     summary:
       'Corporate Fixed Deposits and vetted debt instruments offer fixed tenures and competitive yields for low-risk portfolio allocations.',
     sections: [

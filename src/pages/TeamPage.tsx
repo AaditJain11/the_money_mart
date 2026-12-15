@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ExternalLink, Users } from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader';
+import { Reveal } from '../components/common/Reveal';
 import {
   FOOT_SOLDIERS,
   OPERATIONS_TEAM,
@@ -62,25 +63,27 @@ export function TeamPage() {
       <section className="py-12 sm:py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
           {/* Founders */}
-          <div>
+          <Reveal>
             <div className="mb-6">
               <span className="text-xs font-bold uppercase tracking-wider text-[#EC268F]">
                 Leadership
               </span>
-              <h2 className="text-2xl font-extrabold text-[#1E1E24] mt-1">Founders</h2>
+              <h2 className="font-serif text-2xl font-bold text-[#1E1E24] mt-1">Founders</h2>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {TEAM_FOUNDERS.map((founder) => (
                 <div
                   key={founder.name}
-                  className="bg-white rounded-2xl border border-gray-200/90 p-6 shadow-xs flex flex-col justify-between hover:border-[#EC268F]/40 transition-colors"
+                  className="bento-card bg-white rounded-2xl border border-gray-200/90 p-6 shadow-xs flex flex-col justify-between hover:border-[#EC268F]/40"
                 >
                   <div>
                     <div className="flex items-center gap-4 mb-4">
                       <Avatar name={founder.name} src={founder.photo} size="lg" />
                       <div>
-                        <h3 className="text-lg font-bold text-[#1E1E24]">{founder.name}</h3>
+                        <h3 className="font-serif text-lg font-bold text-[#1E1E24]">
+                          {founder.name}
+                        </h3>
                         <p className="text-xs font-semibold text-[#EC268F] mt-0.5">
                           {founder.title}
                         </p>
@@ -103,35 +106,35 @@ export function TeamPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Relationship Managers */}
-          <div className="bg-[#F7F7F9] rounded-2xl border border-gray-200/80 p-6 sm:p-8">
+          <Reveal delayMs={60} className="bg-[#F7F7F9] rounded-2xl border border-gray-200/80 p-6 sm:p-8">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EC268F] mb-1">
               <Users className="w-4 h-4" />
               Client Advisory Desk
             </div>
-            <h2 className="text-xl font-extrabold text-[#1E1E24] mb-5">Relationship Managers</h2>
+            <h2 className="font-serif text-xl font-bold text-[#1E1E24] mb-5">Relationship Managers</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {RELATIONSHIP_MANAGERS.map((member) => (
                 <div
                   key={member.name}
-                  className="bg-white rounded-xl border border-gray-200/80 p-3.5 flex items-center gap-3"
+                  className="bento-card bg-white rounded-xl border border-gray-200/80 p-3.5 flex items-center gap-3"
                 >
                   <Avatar name={member.name} src={member.photo} />
                   <span className="text-sm font-semibold text-[#1E1E24]">{member.name}</span>
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Operations & Foot Soldiers */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Reveal delayMs={100} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white rounded-2xl border border-gray-200/90 p-6">
               <span className="text-xs font-bold uppercase tracking-wider text-[#EC268F]">
                 Execution &amp; Servicing
               </span>
-              <h2 className="text-lg font-extrabold text-[#1E1E24] mt-1 mb-4">Operations Team</h2>
+              <h2 className="font-serif text-lg font-bold text-[#1E1E24] mt-1 mb-4">Operations Team</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {OPERATIONS_TEAM.map((member) => (
                   <div
@@ -149,7 +152,7 @@ export function TeamPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-[#EC268F]">
                 On-Ground Support
               </span>
-              <h2 className="text-lg font-extrabold text-[#1E1E24] mt-1 mb-4">Foot Soldiers</h2>
+              <h2 className="font-serif text-lg font-bold text-[#1E1E24] mt-1 mb-4">Foot Soldiers</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {FOOT_SOLDIERS.map((member) => (
                   <div
@@ -162,7 +165,7 @@ export function TeamPage() {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

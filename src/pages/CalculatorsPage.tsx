@@ -117,7 +117,9 @@ export function CalculatorsPage() {
                 <span className="text-xs font-bold uppercase tracking-wider text-[#EC268F]">
                   {currentMeta.featured ? 'Flagship Retirement Tool' : 'Interactive Illustration'}
                 </span>
-                <h2 className="text-lg font-bold text-[#1E1E24] mt-0.5">{currentMeta.label}</h2>
+                <h2 className="font-serif text-xl font-bold text-[#1E1E24] mt-0.5">
+                  {currentMeta.label}
+                </h2>
                 <p className="text-xs sm:text-sm text-[#606062] mt-1">{currentMeta.subtitle}</p>
               </div>
               <Link
