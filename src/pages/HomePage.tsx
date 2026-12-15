@@ -10,6 +10,7 @@ import {
   FileText,
   GraduationCap,
   Landmark,
+  Layers,
   LayoutDashboard,
   ShieldCheck,
   Smartphone,
@@ -29,6 +30,7 @@ const SERVICE_ICONS = {
   Umbrella,
   BarChart3,
   Landmark,
+  Layers,
   LayoutDashboard,
 };
 
@@ -56,6 +58,12 @@ const CALCULATOR_CARDS = [
     desc: 'Estimate future college costs and monthly SIPs.',
     to: '/calculators/education',
     icon: GraduationCap,
+  },
+  {
+    title: '3 Bucket Strategy',
+    desc: 'Stress-test retirement longevity across 3 asset buckets.',
+    to: '/calculators/three-bucket',
+    icon: Layers,
   },
 ];
 
@@ -316,13 +324,16 @@ export function HomePage() {
               </Link>
             </div>
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {CALCULATOR_CARDS.map((c) => {
+              {CALCULATOR_CARDS.map((c, idx) => {
                 const Icon = c.icon;
+                const isFullRow = idx === CALCULATOR_CARDS.length - 1;
                 return (
                   <Link
                     key={c.to}
                     to={c.to}
-                    className="bg-[#FAFAFB] hover:bg-white rounded-xl border border-gray-200/90 hover:border-[#EC268F]/50 p-5 hover:shadow-md transition-all group flex flex-col justify-between"
+                    className={`bg-[#FAFAFB] hover:bg-white rounded-xl border border-gray-200/90 hover:border-[#EC268F]/50 p-5 hover:shadow-md transition-all group flex flex-col justify-between ${
+                      isFullRow ? 'sm:col-span-2' : ''
+                    }`}
                   >
                     <div>
                       <div className="w-10 h-10 rounded-lg bg-white border border-gray-200 text-[#EC268F] flex items-center justify-center mb-3 group-hover:bg-[#EC268F] group-hover:text-white group-hover:border-[#EC268F] transition-colors">

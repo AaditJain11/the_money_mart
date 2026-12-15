@@ -104,6 +104,11 @@ export function Footer() {
                   Education Calculator
                 </Link>
               </li>
+              <li>
+                <Link to="/calculators/three-bucket" className="hover:text-[#EC268F] transition-colors">
+                  3 Bucket Strategy
+                </Link>
+              </li>
             </ul>
             <div className="flex flex-wrap gap-2">
               <a

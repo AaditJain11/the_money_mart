@@ -17,6 +17,7 @@ const CALCULATOR_LINKS = [
   { label: 'SIP Delay Calculator', to: '/calculators/sip-delay' },
   { label: 'Retirement Calculator', to: '/calculators/retirement' },
   { label: 'Education Calculator', to: '/calculators/education' },
+  { label: '3 Bucket Strategy', to: '/calculators/three-bucket' },
 ];
 
 export function Header() {

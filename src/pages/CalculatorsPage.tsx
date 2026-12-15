@@ -1,13 +1,14 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Clock, GraduationCap, Landmark, TrendingUp } from 'lucide-react';
+import { Clock, GraduationCap, Landmark, Layers, TrendingUp } from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader';
 import { SIPCalculator } from '../components/calculators/SIPCalculator';
 import { SIPDelayCalculator } from '../components/calculators/SIPDelayCalculator';
 import { RetirementCalculator } from '../components/calculators/RetirementCalculator';
 import { EducationCalculator } from '../components/calculators/EducationCalculator';
+import { ThreeBucketCalculator } from '../components/calculators/ThreeBucketCalculator';
 import { RISK_DISCLOSURE } from '../data/siteData';
 
-export type CalculatorType = 'sip' | 'sip-delay' | 'retirement' | 'education';
+export type CalculatorType = 'sip' | 'sip-delay' | 'retirement' | 'education' | 'three-bucket';
 
 const TABS: {
   id: CalculatorType;
@@ -44,6 +45,14 @@ const TABS: {
     image: '/images/education-planning.jpg',
     icon: GraduationCap,
   },
+  {
+    id: 'three-bucket',
+    label: '3 Bucket Strategy',
+    subtitle:
+      'Allocate retirement corpus across Conservative, Aggressive, and Equity buckets month by month.',
+    image: '/images/retirement-freedom.jpg',
+    icon: Layers,
+  },
 ];
 
 export function CalculatorsPage() {
@@ -51,7 +60,12 @@ export function CalculatorsPage() {
   const navigate = useNavigate();
 
   const activeTab: CalculatorType =
-    type === 'sip-delay' || type === 'retirement' || type === 'education' ? type : 'sip';
+    type === 'sip-delay' ||
+    type === 'retirement' ||
+    type === 'education' ||
+    type === 'three-bucket'
+      ? type
+      : 'sip';
   const currentMeta = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
   return (
@@ -65,8 +79,8 @@ export function CalculatorsPage() {
 
       <section className="py-10 sm:py-12 bg-[#FAFAFB] min-h-[70vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-7">
-          {/* Tab Switcher + Compact Visual Context */}
-          <div className="bg-white rounded-xl border border-gray-200/90 p-2 shadow-xs grid grid-cols-2 lg:grid-cols-4 gap-2">
+          {/* Tab Switcher */}
+          <div className="bg-white rounded-xl border border-gray-200/90 p-2 shadow-xs grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = tab.id === activeTab;
@@ -75,7 +89,7 @@ export function CalculatorsPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => navigate(`/calculators/${tab.id}`)}
-                  className={`flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-lg text-sm font-semibold transition-all ${
+                  className={`flex items-center justify-center sm:justify-start gap-2 px-3.5 py-3 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                     isActive
                       ? 'bg-[#EC268F] text-white shadow-sm shadow-[#EC268F]/20'
                       : 'text-[#606062] hover:bg-[#FDF2F8] hover:text-[#EC268F]'
@@ -120,6 +134,7 @@ export function CalculatorsPage() {
             {activeTab === 'sip-delay' && <SIPDelayCalculator />}
             {activeTab === 'retirement' && <RetirementCalculator />}
             {activeTab === 'education' && <EducationCalculator />}
+            {activeTab === 'three-bucket' && <ThreeBucketCalculator />}
           </div>
 
           {/* Regulatory Note */}
