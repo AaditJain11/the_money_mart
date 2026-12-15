@@ -7,6 +7,7 @@ import {
   Download,
   Info,
   RotateCcw,
+  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { formatINR } from '../../utils/financialMath';
@@ -20,10 +21,46 @@ import {
   numberToIndianWords,
 } from '../../utils/threeBucketMath';
 
+type ThreeBucketFormState = Record<keyof ThreeBucketInput, string>;
+
+const BLANK_FORM: ThreeBucketFormState = {
+  currentAge: '',
+  retirementAge: '',
+  investableCorpus: '',
+  firstMonthExpenses: '',
+  inflationRate: '',
+  bucket1Return: '',
+  bucket1Allocation: '',
+  bucket2Return: '',
+  bucket2Allocation: '',
+  bucket3Return: '',
+  bucket3Allocation: '',
+  monthlyGigIncome: '',
+  gigIncomeTillAge: '',
+  targetYears: '',
+};
+
+const SAMPLE_FORM: ThreeBucketFormState = {
+  currentAge: String(THREE_BUCKET_DEFAULTS.currentAge),
+  retirementAge: String(THREE_BUCKET_DEFAULTS.retirementAge),
+  investableCorpus: String(THREE_BUCKET_DEFAULTS.investableCorpus),
+  firstMonthExpenses: String(THREE_BUCKET_DEFAULTS.firstMonthExpenses),
+  inflationRate: String(THREE_BUCKET_DEFAULTS.inflationRate),
+  bucket1Return: String(THREE_BUCKET_DEFAULTS.bucket1Return),
+  bucket1Allocation: String(THREE_BUCKET_DEFAULTS.bucket1Allocation),
+  bucket2Return: String(THREE_BUCKET_DEFAULTS.bucket2Return),
+  bucket2Allocation: String(THREE_BUCKET_DEFAULTS.bucket2Allocation),
+  bucket3Return: String(THREE_BUCKET_DEFAULTS.bucket3Return),
+  bucket3Allocation: String(THREE_BUCKET_DEFAULTS.bucket3Allocation),
+  monthlyGigIncome: String(THREE_BUCKET_DEFAULTS.monthlyGigIncome),
+  gigIncomeTillAge: String(THREE_BUCKET_DEFAULTS.gigIncomeTillAge),
+  targetYears: String(THREE_BUCKET_DEFAULTS.targetYears),
+};
+
 interface NumberFieldProps {
   label: string;
-  value: number;
-  onChange: (val: number) => void;
+  value: string;
+  onChange: (val: string) => void;
   prefix?: string;
   suffix?: string;
   step?: string;
@@ -49,11 +86,8 @@ function NumberField({
         <input
           type="number"
           step={step}
-          value={Number.isFinite(value) ? value : 0}
-          onChange={(e) => {
-            const parsed = parseFloat(e.target.value);
-            onChange(Number.isFinite(parsed) ? parsed : 0);
-          }}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
           className="w-full bg-transparent text-sm font-bold text-[#1E1E24] tabular-nums focus:outline-none"
         />
         {suffix && (
@@ -173,50 +207,60 @@ function ScheduleAccordion({
   );
 }
 
-export function ThreeBucketCalculator() {
-  const [inputs, setInputs] = useState<ThreeBucketInput>(THREE_BUCKET_DEFAULTS);
-  const [showNotes, setShowNotes] = useState(false);
-  const [clearedMsg, setClearedMsg] = useState(false);
+function parseField(raw: string): number {
+  const n = parseFloat(raw);
+  return Number.isFinite(n) ? n : 0;
+}
 
-  const update = <K extends keyof ThreeBucketInput>(key: K, val: ThreeBucketInput[K]) => {
-    setClearedMsg(false);
-    setInputs((prev) => ({ ...prev, [key]: val }));
+export function ThreeBucketCalculator() {
+  const [form, setForm] = useState<ThreeBucketFormState>(BLANK_FORM);
+  const [showNotes, setShowNotes] = useState(false);
+
+  const update = (key: keyof ThreeBucketInput, val: string) => {
+    setForm((prev) => ({ ...prev, [key]: val }));
   };
 
-  const result = useMemo(() => calculateThreeBucket(inputs), [inputs]);
+  const numericInputs: ThreeBucketInput = useMemo(
+    () => ({
+      currentAge: parseField(form.currentAge),
+      retirementAge: parseField(form.retirementAge),
+      investableCorpus: parseField(form.investableCorpus),
+      firstMonthExpenses: parseField(form.firstMonthExpenses),
+      inflationRate: parseField(form.inflationRate),
+      bucket1Return: parseField(form.bucket1Return),
+      bucket1Allocation: parseField(form.bucket1Allocation),
+      bucket2Return: parseField(form.bucket2Return),
+      bucket2Allocation: parseField(form.bucket2Allocation),
+      bucket3Return: parseField(form.bucket3Return),
+      bucket3Allocation: parseField(form.bucket3Allocation),
+      monthlyGigIncome: parseField(form.monthlyGigIncome),
+      gigIncomeTillAge: parseField(form.gigIncomeTillAge),
+      targetYears: parseField(form.targetYears),
+    }),
+    [form]
+  );
 
-  const handleResetDefaults = () => {
-    setClearedMsg(false);
-    setInputs(THREE_BUCKET_DEFAULTS);
+  const result = useMemo(() => calculateThreeBucket(numericInputs), [numericInputs]);
+  const hasSimulation = result.totalMonths > 0;
+  const hasAnyAllocationInput =
+    form.bucket1Allocation !== '' ||
+    form.bucket2Allocation !== '' ||
+    form.bucket3Allocation !== '';
+
+  const handleLoadSample = () => {
+    setForm(SAMPLE_FORM);
   };
 
   const handleClear = () => {
-    setClearedMsg(true);
-    setInputs({
-      currentAge: 0,
-      retirementAge: 0,
-      investableCorpus: 0,
-      firstMonthExpenses: 0,
-      inflationRate: 0,
-      bucket1Return: 0,
-      bucket1Allocation: 0,
-      bucket2Return: 0,
-      bucket2Allocation: 0,
-      bucket3Return: 0,
-      bucket3Allocation: 0,
-      monthlyGigIncome: 0,
-      gigIncomeTillAge: 0,
-      targetYears: 0,
-    });
+    setForm(BLANK_FORM);
   };
 
   const handleEqualSplit = () => {
-    setClearedMsg(false);
-    setInputs((prev) => ({
+    setForm((prev) => ({
       ...prev,
-      bucket1Allocation: 33.3333,
-      bucket2Allocation: 33.3333,
-      bucket3Allocation: 33.3333,
+      bucket1Allocation: '33.3333',
+      bucket2Allocation: '33.3333',
+      bucket3Allocation: '33.3333',
     }));
   };
 
@@ -247,11 +291,11 @@ export function ThreeBucketCalculator() {
           </button>
           <button
             type="button"
-            onClick={handleResetDefaults}
+            onClick={handleLoadSample}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 bg-white hover:border-[#EC268F] text-xs font-semibold text-[#1E1E24] hover:text-[#EC268F] transition-colors"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Reset Defaults
+            <Sparkles className="w-3.5 h-3.5" />
+            Load Sample Case
           </button>
           <button
             type="button"
@@ -266,7 +310,7 @@ export function ThreeBucketCalculator() {
             onClick={() =>
               triggerCsvDownload('three-bucket-cashflow.csv', buildCombinedCashflowCsv(result))
             }
-            disabled={result.totalMonths === 0}
+            disabled={!hasSimulation}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#EC268F] hover:bg-[#CE1B7A] text-white text-xs font-semibold disabled:opacity-40 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
@@ -274,12 +318,6 @@ export function ThreeBucketCalculator() {
           </button>
         </div>
       </div>
-
-      {clearedMsg && (
-        <div className="rounded-lg bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-semibold text-amber-900">
-          All inputs cleared. Enter your values or click Reset Defaults to load the sample case.
-        </div>
-      )}
 
       {showNotes && (
         <div className="bg-[#FDF2F8] rounded-xl border border-[#EC268F]/20 p-5 text-xs text-[#1E1E24] space-y-1.5">
@@ -313,34 +351,42 @@ export function ThreeBucketCalculator() {
             <div className="grid grid-cols-2 gap-3">
               <NumberField
                 label="Current Age"
-                value={inputs.currentAge}
+                value={form.currentAge}
                 onChange={(v) => update('currentAge', v)}
                 suffix="yrs"
               />
               <NumberField
                 label="Retirement Age"
-                value={inputs.retirementAge}
+                value={form.retirementAge}
                 onChange={(v) => update('retirementAge', v)}
                 suffix="yrs"
               />
             </div>
             <NumberField
               label="Investable Corpus at Retirement"
-              value={inputs.investableCorpus}
+              value={form.investableCorpus}
               onChange={(v) => update('investableCorpus', v)}
               prefix="₹"
-              helper={numberToIndianWords(inputs.investableCorpus)}
+              helper={
+                form.investableCorpus !== ''
+                  ? numberToIndianWords(numericInputs.investableCorpus)
+                  : undefined
+              }
             />
             <NumberField
               label="1st Month Expenses (Post Retirement)"
-              value={inputs.firstMonthExpenses}
+              value={form.firstMonthExpenses}
               onChange={(v) => update('firstMonthExpenses', v)}
               prefix="₹"
-              helper={numberToIndianWords(inputs.firstMonthExpenses)}
+              helper={
+                form.firstMonthExpenses !== ''
+                  ? numberToIndianWords(numericInputs.firstMonthExpenses)
+                  : undefined
+              }
             />
             <NumberField
               label="Inflation Rate"
-              value={inputs.inflationRate}
+              value={form.inflationRate}
               onChange={(v) => update('inflationRate', v)}
               step="0.1"
               suffix="%"
@@ -368,14 +414,14 @@ export function ThreeBucketCalculator() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <NumberField
                     label="Returns p.a."
-                    value={inputs.bucket1Return}
+                    value={form.bucket1Return}
                     onChange={(v) => update('bucket1Return', v)}
                     step="0.1"
                     suffix="%"
                   />
                   <NumberField
                     label="Allocation"
-                    value={inputs.bucket1Allocation}
+                    value={form.bucket1Allocation}
                     onChange={(v) => update('bucket1Allocation', v)}
                     step="0.5"
                     suffix="%"
@@ -390,14 +436,14 @@ export function ThreeBucketCalculator() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <NumberField
                     label="Returns p.a."
-                    value={inputs.bucket2Return}
+                    value={form.bucket2Return}
                     onChange={(v) => update('bucket2Return', v)}
                     step="0.1"
                     suffix="%"
                   />
                   <NumberField
                     label="Allocation"
-                    value={inputs.bucket2Allocation}
+                    value={form.bucket2Allocation}
                     onChange={(v) => update('bucket2Allocation', v)}
                     step="0.5"
                     suffix="%"
@@ -410,14 +456,14 @@ export function ThreeBucketCalculator() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <NumberField
                     label="Returns p.a."
-                    value={inputs.bucket3Return}
+                    value={form.bucket3Return}
                     onChange={(v) => update('bucket3Return', v)}
                     step="0.1"
                     suffix="%"
                   />
                   <NumberField
                     label="Allocation"
-                    value={inputs.bucket3Allocation}
+                    value={form.bucket3Allocation}
                     onChange={(v) => update('bucket3Allocation', v)}
                     step="0.5"
                     suffix="%"
@@ -427,14 +473,20 @@ export function ThreeBucketCalculator() {
             </div>
 
             <div className="flex items-center justify-between text-xs pt-1">
-              <span
-                className={`font-semibold ${
-                  result.isAllocationValid ? 'text-emerald-700' : 'text-red-600'
-                }`}
-              >
-                Total allocation: {result.totalAllocationPct.toFixed(1)}%{' '}
-                {result.isAllocationValid ? '✓' : '(must equal 100%)'}
-              </span>
+              {!hasAnyAllocationInput ? (
+                <span className="text-[#606062] font-medium">
+                  Enter bucket allocations totaling 100%
+                </span>
+              ) : (
+                <span
+                  className={`font-semibold ${
+                    result.isAllocationValid ? 'text-emerald-700' : 'text-red-600'
+                  }`}
+                >
+                  Total allocation: {result.totalAllocationPct.toFixed(1)}%{' '}
+                  {result.isAllocationValid ? '✓' : '(must equal 100%)'}
+                </span>
+              )}
             </div>
             <p className="text-[11px] text-[#606062]">
               *Maximum expected return restricted as per SEBI guidelines.
@@ -449,17 +501,25 @@ export function ThreeBucketCalculator() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <NumberField
                 label="Monthly Gig Income"
-                value={inputs.monthlyGigIncome}
+                value={form.monthlyGigIncome}
                 onChange={(v) => update('monthlyGigIncome', v)}
                 prefix="₹"
-                helper={numberToIndianWords(inputs.monthlyGigIncome)}
+                helper={
+                  form.monthlyGigIncome !== ''
+                    ? numberToIndianWords(numericInputs.monthlyGigIncome)
+                    : undefined
+                }
               />
               <NumberField
                 label="Gig Income till Age"
-                value={inputs.gigIncomeTillAge}
+                value={form.gigIncomeTillAge}
                 onChange={(v) => update('gigIncomeTillAge', v)}
                 suffix="yrs"
-                helper={`Duration: ${result.gigDurationMonths} months`}
+                helper={
+                  form.gigIncomeTillAge !== '' && form.retirementAge !== ''
+                    ? `Duration: ${result.gigDurationMonths} months`
+                    : undefined
+                }
               />
             </div>
             <p className="text-[11px] text-[#606062]">
@@ -468,7 +528,7 @@ export function ThreeBucketCalculator() {
             <div className="pt-2 border-t border-gray-100">
               <NumberField
                 label="Years you want the corpus to last"
-                value={inputs.targetYears}
+                value={form.targetYears}
                 onChange={(v) => update('targetYears', v)}
                 suffix="yrs"
                 helper="Used to calculate the lump-sum or SIP top-up needed if there is a shortfall."
@@ -481,194 +541,219 @@ export function ThreeBucketCalculator() {
         <div className="lg:col-span-7 space-y-6">
           {/* Primary Longevity Card */}
           <div className="bg-gradient-to-br from-[#EC268F] to-[#B9176C] text-white rounded-2xl p-6 shadow-md shadow-[#EC268F]/20 space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-white/85">
-                  With 3-Bucket Strategy
+            {!hasSimulation ? (
+              <div className="py-6 space-y-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-white/85 block">
+                  3-Bucket Retirement Projection
                 </span>
-                <p className="text-3xl sm:text-4xl font-extrabold tabular-nums mt-1">
-                  {result.totalYears.toFixed(1)} yrs
+                <h3 className="text-2xl font-extrabold">
+                  Enter Your Numbers to Stress-Test Retirement Longevity
+                </h3>
+                <p className="text-sm text-white/90 max-w-xl">
+                  Fill in your investable corpus, 1st month retirement expenses, and bucket
+                  allocations on the left—or load a sample case to see an instant walkthrough.
                 </p>
-                <span className="text-xs text-white/85">
-                  Expected longevity (incl. gig income)
-                </span>
+                <button
+                  type="button"
+                  onClick={handleLoadSample}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-[#EC268F] hover:bg-gray-50 text-xs font-bold transition-colors"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Load Sample Case
+                </button>
               </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-white/85">
+                      With 3-Bucket Strategy
+                    </span>
+                    <p className="text-3xl sm:text-4xl font-extrabold tabular-nums mt-1">
+                      {result.totalYears.toFixed(1)} yrs
+                    </p>
+                    <span className="text-xs text-white/85">
+                      Expected longevity (incl. gig income)
+                    </span>
+                  </div>
 
-              <div className="bg-white/15 rounded-xl p-3.5">
-                <span className="text-[11px] font-medium uppercase tracking-wider text-white/85">
-                  Conventional Only
-                </span>
-                <p className="text-2xl font-bold tabular-nums mt-0.5">
-                  {result.conventionalYears.toFixed(1)} yrs
-                </p>
-                <span className="text-[11px] text-white/80">Single-asset @ Bucket 1</span>
-              </div>
+                  <div className="bg-white/15 rounded-xl p-3.5">
+                    <span className="text-[11px] font-medium uppercase tracking-wider text-white/85">
+                      Conventional Only
+                    </span>
+                    <p className="text-2xl font-bold tabular-nums mt-0.5">
+                      {result.conventionalYears.toFixed(1)} yrs
+                    </p>
+                    <span className="text-[11px] text-white/80">Single-asset @ Bucket 1</span>
+                  </div>
 
-              <div className="bg-white/15 rounded-xl p-3.5">
-                <span className="text-[11px] font-medium uppercase tracking-wider text-white/85">
-                  Bonus Years
-                </span>
-                <p className="text-2xl font-bold tabular-nums mt-0.5">
-                  {result.bonusYears >= 0 ? '+' : ''}
-                  {result.bonusYears.toFixed(1)}y
-                </p>
-                <span className="text-[11px] text-white/80">Extra retirement runway</span>
-              </div>
-            </div>
-
-            {/* Segmented Longevity Bar */}
-            {result.totalYears > 0 && (
-              <div className="space-y-2">
-                <div className="h-8 w-full rounded-lg overflow-hidden flex bg-white/15 text-[11px] font-bold">
-                  {b1Pct > 0 && (
-                    <div
-                      title={`Bucket 1 · Conservative: ${result.buckets[0].yearsLasting.toFixed(1)} years`}
-                      style={{ width: `${Math.max(b1Pct, 6)}%` }}
-                      className="bg-[#606062] text-white flex items-center justify-center px-1.5 truncate border-r border-white/25"
-                    >
-                      B1 {result.buckets[0].yearsLasting.toFixed(1)}y
-                    </div>
-                  )}
-                  {b2Pct > 0 && (
-                    <div
-                      title={`Bucket 2 · Aggressive: ${result.buckets[1].yearsLasting.toFixed(1)} years`}
-                      style={{ width: `${Math.max(b2Pct, 8)}%` }}
-                      className="bg-white text-[#EC268F] flex items-center justify-center px-1.5 truncate border-r border-[#EC268F]/20"
-                    >
-                      B2 {result.buckets[1].yearsLasting.toFixed(1)}y
-                    </div>
-                  )}
-                  {b3Pct > 0 && (
-                    <div
-                      title={`Bucket 3 · Equity: ${result.buckets[2].yearsLasting.toFixed(1)} years`}
-                      style={{ width: `${Math.max(b3Pct, 10)}%` }}
-                      className="bg-[#1E1E24] text-white flex items-center justify-center px-1.5 truncate"
-                    >
-                      B3 {result.buckets[2].yearsLasting.toFixed(1)}y
-                    </div>
-                  )}
+                  <div className="bg-white/15 rounded-xl p-3.5">
+                    <span className="text-[11px] font-medium uppercase tracking-wider text-white/85">
+                      Bonus Years
+                    </span>
+                    <p className="text-2xl font-bold tabular-nums mt-0.5">
+                      {result.bonusYears >= 0 ? '+' : ''}
+                      {result.bonusYears.toFixed(1)}y
+                    </p>
+                    <span className="text-[11px] text-white/80">Extra retirement runway</span>
+                  </div>
                 </div>
-              </div>
+
+                {/* Segmented Longevity Bar */}
+                <div className="space-y-2">
+                  <div className="h-8 w-full rounded-lg overflow-hidden flex bg-white/15 text-[11px] font-bold">
+                    {b1Pct > 0 && (
+                      <div
+                        title={`Bucket 1 · Conservative: ${result.buckets[0].yearsLasting.toFixed(1)} years`}
+                        style={{ width: `${Math.max(b1Pct, 6)}%` }}
+                        className="bg-[#606062] text-white flex items-center justify-center px-1.5 truncate border-r border-white/25"
+                      >
+                        B1 {result.buckets[0].yearsLasting.toFixed(1)}y
+                      </div>
+                    )}
+                    {b2Pct > 0 && (
+                      <div
+                        title={`Bucket 2 · Aggressive: ${result.buckets[1].yearsLasting.toFixed(1)} years`}
+                        style={{ width: `${Math.max(b2Pct, 8)}%` }}
+                        className="bg-white text-[#EC268F] flex items-center justify-center px-1.5 truncate border-r border-[#EC268F]/20"
+                      >
+                        B2 {result.buckets[1].yearsLasting.toFixed(1)}y
+                      </div>
+                    )}
+                    {b3Pct > 0 && (
+                      <div
+                        title={`Bucket 3 · Equity: ${result.buckets[2].yearsLasting.toFixed(1)} years`}
+                        style={{ width: `${Math.max(b3Pct, 10)}%` }}
+                        className="bg-[#1E1E24] text-white flex items-center justify-center px-1.5 truncate"
+                      >
+                        B3 {result.buckets[2].yearsLasting.toFixed(1)}y
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Bucket Allocation Summary */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {result.buckets.map((b) => (
+                    <div key={b.id} className="bg-white text-[#1E1E24] rounded-xl p-3.5">
+                      <span className="text-[11px] font-semibold text-[#606062] block">
+                        {b.shortLabel}
+                      </span>
+                      <span className="text-base font-extrabold tabular-nums mt-0.5 block">
+                        {formatINR(b.allocationAmount)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </>
             )}
-
-            {/* Bucket Allocation Pills */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {result.buckets.map((b) => (
-                <div key={b.id} className="bg-white text-[#1E1E24] rounded-xl p-3.5">
-                  <span className="text-[11px] font-semibold text-[#606062] block">
-                    {b.shortLabel}
-                  </span>
-                  <span className="text-base font-extrabold tabular-nums mt-0.5 block">
-                    {formatINR(b.allocationAmount)}
-                  </span>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Goal vs. Reality */}
-          <div className="bg-white rounded-xl border border-gray-200/90 p-6 shadow-xs space-y-4">
-            <h3 className="text-base font-bold text-[#1E1E24]">
-              Goal vs. Reality (Target {inputs.targetYears || 0} Years)
-            </h3>
+          {hasSimulation && numericInputs.targetYears > 0 && (
+            <div className="bg-white rounded-xl border border-gray-200/90 p-6 shadow-xs space-y-4">
+              <h3 className="text-base font-bold text-[#1E1E24]">
+                Goal vs. Reality (Target {numericInputs.targetYears} Years)
+              </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="rounded-lg bg-[#FAFAFB] border border-gray-100 p-4">
-                <span className="text-[11px] font-semibold text-[#606062]">
-                  Original Accumulated Corpus
-                </span>
-                <p className="text-lg font-extrabold text-[#1E1E24] tabular-nums mt-1">
-                  {formatINR(inputs.investableCorpus)}
-                </p>
-                <span className="text-[11px] text-[#606062] block mt-0.5">
-                  {numberToIndianWords(inputs.investableCorpus)}
-                </span>
-              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="rounded-lg bg-[#FAFAFB] border border-gray-100 p-4">
+                  <span className="text-[11px] font-semibold text-[#606062]">
+                    Original Accumulated Corpus
+                  </span>
+                  <p className="text-lg font-extrabold text-[#1E1E24] tabular-nums mt-1">
+                    {formatINR(numericInputs.investableCorpus)}
+                  </p>
+                  <span className="text-[11px] text-[#606062] block mt-0.5">
+                    {numberToIndianWords(numericInputs.investableCorpus)}
+                  </span>
+                </div>
 
-              <div className="rounded-lg bg-[#FAFAFB] border border-gray-100 p-4">
-                <span className="text-[11px] font-semibold text-[#606062]">
-                  Corpus Needed for {inputs.targetYears || 0} yrs
-                </span>
-                <p className="text-lg font-extrabold text-[#1E1E24] tabular-nums mt-1">
-                  {formatINR(result.corpusNeededForTarget)}
-                </p>
-                <span className="text-[11px] text-[#606062] block mt-0.5">
-                  {numberToIndianWords(result.corpusNeededForTarget)}
-                </span>
-              </div>
+                <div className="rounded-lg bg-[#FAFAFB] border border-gray-100 p-4">
+                  <span className="text-[11px] font-semibold text-[#606062]">
+                    Corpus Needed for {numericInputs.targetYears} yrs
+                  </span>
+                  <p className="text-lg font-extrabold text-[#1E1E24] tabular-nums mt-1">
+                    {formatINR(result.corpusNeededForTarget)}
+                  </p>
+                  <span className="text-[11px] text-[#606062] block mt-0.5">
+                    {numberToIndianWords(result.corpusNeededForTarget)}
+                  </span>
+                </div>
 
-              <div
-                className={`rounded-lg border p-4 ${
-                  result.isSurplus
-                    ? 'bg-emerald-50 border-emerald-200'
-                    : 'bg-red-50 border-red-200'
-                }`}
-              >
-                <span
-                  className={`text-[11px] font-bold uppercase ${
-                    result.isSurplus ? 'text-emerald-800' : 'text-red-800'
+                <div
+                  className={`rounded-lg border p-4 ${
+                    result.isSurplus
+                      ? 'bg-emerald-50 border-emerald-200'
+                      : 'bg-red-50 border-red-200'
                   }`}
                 >
-                  {result.isSurplus ? 'Surplus' : 'Deficit'}
-                </span>
-                <p
-                  className={`text-lg font-extrabold tabular-nums mt-1 ${
-                    result.isSurplus ? 'text-emerald-700' : 'text-red-700'
-                  }`}
-                >
-                  {result.isSurplus ? '+ ' : '− '}
-                  {formatINR(Math.abs(result.surplusOrDeficit))}
-                </p>
-                <span
-                  className={`text-[11px] block mt-0.5 ${
-                    result.isSurplus ? 'text-emerald-800' : 'text-red-800'
-                  }`}
-                >
-                  {numberToIndianWords(Math.abs(result.surplusOrDeficit))}
-                </span>
+                  <span
+                    className={`text-[11px] font-bold uppercase ${
+                      result.isSurplus ? 'text-emerald-800' : 'text-red-800'
+                    }`}
+                  >
+                    {result.isSurplus ? 'Surplus' : 'Deficit'}
+                  </span>
+                  <p
+                    className={`text-lg font-extrabold tabular-nums mt-1 ${
+                      result.isSurplus ? 'text-emerald-700' : 'text-red-700'
+                    }`}
+                  >
+                    {result.isSurplus ? '+ ' : '− '}
+                    {formatINR(Math.abs(result.surplusOrDeficit))}
+                  </p>
+                  <span
+                    className={`text-[11px] block mt-0.5 ${
+                      result.isSurplus ? 'text-emerald-800' : 'text-red-800'
+                    }`}
+                  >
+                    {numberToIndianWords(Math.abs(result.surplusOrDeficit))}
+                  </span>
+                </div>
               </div>
+
+              {result.isSurplus ? (
+                <div className="flex items-center gap-2.5 text-sm font-medium text-emerald-800 bg-emerald-50/70 border border-emerald-200/70 rounded-lg px-4 py-3">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  Your corpus is already sufficient to last {numericInputs.targetYears} years with
+                  this strategy.
+                </div>
+              ) : (
+                <div className="bg-[#FDF2F8] border border-[#EC268F]/25 rounded-xl p-4 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EC268F]">
+                    <AlertCircle className="w-4 h-4" />
+                    Equity Investment Required to Make Up the Deficit
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="bg-white rounded-lg border border-gray-200/80 p-3.5">
+                      <span className="text-[11px] text-[#606062] block">
+                        Lumpsum today (grows {numericInputs.bucket3Return.toFixed(1)}% p.a. for{' '}
+                        {result.yearsToRetirement} yrs)
+                      </span>
+                      <p className="text-base font-extrabold text-[#1E1E24] tabular-nums mt-1">
+                        {formatINR(result.deficitLumpSumToday)}
+                      </p>
+                      <span className="text-[11px] text-[#606062]">
+                        {numberToIndianWords(result.deficitLumpSumToday)}
+                      </span>
+                    </div>
+                    <div className="bg-white rounded-lg border border-gray-200/80 p-3.5">
+                      <span className="text-[11px] text-[#606062] block">
+                        Monthly SIP (for {Math.max(12, result.yearsToRetirement * 12)} months)
+                      </span>
+                      <p className="text-base font-extrabold text-[#EC268F] tabular-nums mt-1">
+                        {formatINR(result.deficitMonthlySIP)}
+                      </p>
+                      <span className="text-[11px] text-[#606062]">
+                        {numberToIndianWords(result.deficitMonthlySIP)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
-
-            {result.isSurplus ? (
-              <div className="flex items-center gap-2.5 text-sm font-medium text-emerald-800 bg-emerald-50/70 border border-emerald-200/70 rounded-lg px-4 py-3">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                Your corpus is already sufficient to last {inputs.targetYears} years with this
-                strategy.
-              </div>
-            ) : (
-              <div className="bg-[#FDF2F8] border border-[#EC268F]/25 rounded-xl p-4 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EC268F]">
-                  <AlertCircle className="w-4 h-4" />
-                  Equity Investment Required to Make Up the Deficit
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="bg-white rounded-lg border border-gray-200/80 p-3.5">
-                    <span className="text-[11px] text-[#606062] block">
-                      Lumpsum today (grows {inputs.bucket3Return.toFixed(1)}% p.a. for{' '}
-                      {result.yearsToRetirement} yrs)
-                    </span>
-                    <p className="text-base font-extrabold text-[#1E1E24] tabular-nums mt-1">
-                      {formatINR(result.deficitLumpSumToday)}
-                    </p>
-                    <span className="text-[11px] text-[#606062]">
-                      {numberToIndianWords(result.deficitLumpSumToday)}
-                    </span>
-                  </div>
-                  <div className="bg-white rounded-lg border border-gray-200/80 p-3.5">
-                    <span className="text-[11px] text-[#606062] block">
-                      Monthly SIP (for {Math.max(12, result.yearsToRetirement * 12)} months)
-                    </span>
-                    <p className="text-base font-extrabold text-[#EC268F] tabular-nums mt-1">
-                      {formatINR(result.deficitMonthlySIP)}
-                    </p>
-                    <span className="text-[11px] text-[#606062]">
-                      {numberToIndianWords(result.deficitMonthlySIP)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
+          )}
 
           {/* Per-Bucket Details Table */}
           <div className="bg-white rounded-xl border border-gray-200/90 overflow-hidden shadow-xs">
@@ -716,36 +801,38 @@ export function ThreeBucketCalculator() {
       </div>
 
       {/* Month-by-Month Schedules */}
-      <div className="space-y-3">
-        <div>
-          <h3 className="text-base font-bold text-[#1E1E24]">Month-by-Month Schedules</h3>
-          <p className="text-xs text-[#606062] mt-0.5">
-            Expand any bucket to inspect exact future value, inflation-adjusted withdrawal, and
-            remaining balance by month.
-          </p>
-        </div>
+      {hasSimulation && (
+        <div className="space-y-3">
+          <div>
+            <h3 className="text-base font-bold text-[#1E1E24]">Month-by-Month Schedules</h3>
+            <p className="text-xs text-[#606062] mt-0.5">
+              Expand any bucket to inspect exact future value, inflation-adjusted withdrawal, and
+              remaining balance by month.
+            </p>
+          </div>
 
-        <ScheduleAccordion
-          title="Conventional (single asset @ Bucket-1 return)"
-          rows={result.conventionalSchedule}
-          csvFileName="conventional-schedule.csv"
-        />
-        <ScheduleAccordion
-          title="Bucket 1 — Conservative Hybrid"
-          rows={result.bucket1Schedule}
-          csvFileName="bucket-1-conservative.csv"
-        />
-        <ScheduleAccordion
-          title="Bucket 2 — Aggressive Hybrid"
-          rows={result.bucket2Schedule}
-          csvFileName="bucket-2-aggressive.csv"
-        />
-        <ScheduleAccordion
-          title="Bucket 3 — Equity (with gig income)"
-          rows={result.bucket3Schedule}
-          csvFileName="bucket-3-equity.csv"
-        />
-      </div>
+          <ScheduleAccordion
+            title="Conventional (single asset @ Bucket-1 return)"
+            rows={result.conventionalSchedule}
+            csvFileName="conventional-schedule.csv"
+          />
+          <ScheduleAccordion
+            title="Bucket 1 — Conservative Hybrid"
+            rows={result.bucket1Schedule}
+            csvFileName="bucket-1-conservative.csv"
+          />
+          <ScheduleAccordion
+            title="Bucket 2 — Aggressive Hybrid"
+            rows={result.bucket2Schedule}
+            csvFileName="bucket-2-aggressive.csv"
+          />
+          <ScheduleAccordion
+            title="Bucket 3 — Equity (with gig income)"
+            rows={result.bucket3Schedule}
+            csvFileName="bucket-3-equity.csv"
+          />
+        </div>
+      )}
     </div>
   );
 }

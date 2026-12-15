@@ -85,6 +85,11 @@ export function Footer() {
             </h3>
             <ul className="space-y-2 text-sm mb-5">
               <li>
+                <Link to="/calculators/three-bucket" className="font-semibold text-[#EC268F] hover:underline">
+                  3 Bucket Strategy
+                </Link>
+              </li>
+              <li>
                 <Link to="/calculators/sip" className="hover:text-[#EC268F] transition-colors">
                   SIP Calculator
                 </Link>
@@ -102,11 +107,6 @@ export function Footer() {
               <li>
                 <Link to="/calculators/education" className="hover:text-[#EC268F] transition-colors">
                   Education Calculator
-                </Link>
-              </li>
-              <li>
-                <Link to="/calculators/three-bucket" className="hover:text-[#EC268F] transition-colors">
-                  3 Bucket Strategy
                 </Link>
               </li>
             </ul>

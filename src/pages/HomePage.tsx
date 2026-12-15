@@ -36,6 +36,13 @@ const SERVICE_ICONS = {
 
 const CALCULATOR_CARDS = [
   {
+    title: '3 Bucket Strategy',
+    desc: 'Our flagship retirement planner—allocate across Conservative, Aggressive & Equity buckets month by month.',
+    to: '/calculators/three-bucket',
+    icon: Layers,
+    featured: true,
+  },
+  {
     title: 'SIP Calculator',
     desc: 'Project wealth from monthly mutual fund SIPs.',
     to: '/calculators/sip',
@@ -58,12 +65,6 @@ const CALCULATOR_CARDS = [
     desc: 'Estimate future college costs and monthly SIPs.',
     to: '/calculators/education',
     icon: GraduationCap,
-  },
-  {
-    title: '3 Bucket Strategy',
-    desc: 'Stress-test retirement longevity across 3 asset buckets.',
-    to: '/calculators/three-bucket',
-    icon: Layers,
   },
 ];
 
@@ -324,26 +325,41 @@ export function HomePage() {
               </Link>
             </div>
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {CALCULATOR_CARDS.map((c, idx) => {
+              {CALCULATOR_CARDS.map((c) => {
                 const Icon = c.icon;
-                const isFullRow = idx === CALCULATOR_CARDS.length - 1;
                 return (
                   <Link
                     key={c.to}
                     to={c.to}
-                    className={`bg-[#FAFAFB] hover:bg-white rounded-xl border border-gray-200/90 hover:border-[#EC268F]/50 p-5 hover:shadow-md transition-all group flex flex-col justify-between ${
-                      isFullRow ? 'sm:col-span-2' : ''
+                    className={`rounded-xl p-5 transition-all group flex flex-col justify-between ${
+                      c.featured
+                        ? 'sm:col-span-2 bg-gradient-to-r from-[#FDF2F8] to-white border-2 border-[#EC268F]/40 hover:border-[#EC268F] shadow-sm hover:shadow-md'
+                        : 'bg-[#FAFAFB] hover:bg-white border border-gray-200/90 hover:border-[#EC268F]/50 hover:shadow-md'
                     }`}
                   >
                     <div>
-                      <div className="w-10 h-10 rounded-lg bg-white border border-gray-200 text-[#EC268F] flex items-center justify-center mb-3 group-hover:bg-[#EC268F] group-hover:text-white group-hover:border-[#EC268F] transition-colors">
-                        <Icon className="w-5 h-5" />
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <div
+                          className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+                            c.featured
+                              ? 'bg-[#EC268F] text-white'
+                              : 'bg-white border border-gray-200 text-[#EC268F] group-hover:bg-[#EC268F] group-hover:text-white group-hover:border-[#EC268F]'
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        {c.featured && (
+                          <span className="px-2.5 py-1 rounded-md bg-[#EC268F] text-white text-[11px] font-bold uppercase tracking-wider">
+                            Featured
+                          </span>
+                        )}
                       </div>
                       <h3 className="text-sm font-bold text-[#1E1E24]">{c.title}</h3>
                       <p className="text-xs text-[#606062] mt-1">{c.desc}</p>
                     </div>
                     <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#EC268F]">
-                      Calculate <ArrowRight className="w-3.5 h-3.5" />
+                      {c.featured ? 'Launch 3 Bucket Calculator' : 'Calculate'}{' '}
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </Link>
                 );

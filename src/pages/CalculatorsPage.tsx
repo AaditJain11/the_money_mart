@@ -8,15 +8,25 @@ import { EducationCalculator } from '../components/calculators/EducationCalculat
 import { ThreeBucketCalculator } from '../components/calculators/ThreeBucketCalculator';
 import { RISK_DISCLOSURE } from '../data/siteData';
 
-export type CalculatorType = 'sip' | 'sip-delay' | 'retirement' | 'education' | 'three-bucket';
+export type CalculatorType = 'three-bucket' | 'sip' | 'sip-delay' | 'retirement' | 'education';
 
 const TABS: {
   id: CalculatorType;
   label: string;
+  featured?: boolean;
   subtitle: string;
   image: string;
   icon: typeof TrendingUp;
 }[] = [
+  {
+    id: 'three-bucket',
+    label: '3 Bucket Strategy',
+    featured: true,
+    subtitle:
+      'Flagship retirement stress-test: allocate across Conservative, Aggressive, and Equity buckets month by month.',
+    image: '/images/retirement-freedom.jpg',
+    icon: Layers,
+  },
   {
     id: 'sip',
     label: 'SIP Calculator',
@@ -45,14 +55,6 @@ const TABS: {
     image: '/images/education-planning.jpg',
     icon: GraduationCap,
   },
-  {
-    id: 'three-bucket',
-    label: '3 Bucket Strategy',
-    subtitle:
-      'Allocate retirement corpus across Conservative, Aggressive, and Equity buckets month by month.',
-    image: '/images/retirement-freedom.jpg',
-    icon: Layers,
-  },
 ];
 
 export function CalculatorsPage() {
@@ -60,18 +62,15 @@ export function CalculatorsPage() {
   const navigate = useNavigate();
 
   const activeTab: CalculatorType =
-    type === 'sip-delay' ||
-    type === 'retirement' ||
-    type === 'education' ||
-    type === 'three-bucket'
+    type === 'sip' || type === 'sip-delay' || type === 'retirement' || type === 'education'
       ? type
-      : 'sip';
+      : 'three-bucket';
   const currentMeta = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
   return (
     <div>
       <PageHeader
-        badge="Financial Planning Tools"
+        badge={currentMeta.featured ? 'Featured Planning Tool' : 'Financial Planning Tools'}
         title={currentMeta.label}
         subtitle={currentMeta.subtitle}
         breadcrumb={`Calculators / ${currentMeta.label}`}
@@ -79,7 +78,7 @@ export function CalculatorsPage() {
 
       <section className="py-10 sm:py-12 bg-[#FAFAFB] min-h-[70vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-7">
-          {/* Tab Switcher */}
+          {/* Hero Calculator Switcher */}
           <div className="bg-white rounded-xl border border-gray-200/90 p-2 shadow-xs grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -92,6 +91,8 @@ export function CalculatorsPage() {
                   className={`flex items-center justify-center sm:justify-start gap-2 px-3.5 py-3 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                     isActive
                       ? 'bg-[#EC268F] text-white shadow-sm shadow-[#EC268F]/20'
+                      : tab.featured
+                      ? 'bg-[#FDF2F8] text-[#EC268F] border border-[#EC268F]/25 hover:bg-[#EC268F]/10'
                       : 'text-[#606062] hover:bg-[#FDF2F8] hover:text-[#EC268F]'
                   }`}
                 >
@@ -114,7 +115,7 @@ export function CalculatorsPage() {
             <div className="md:col-span-8 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#EC268F]">
-                  Interactive Illustration
+                  {currentMeta.featured ? 'Flagship Retirement Tool' : 'Interactive Illustration'}
                 </span>
                 <h2 className="text-lg font-bold text-[#1E1E24] mt-0.5">{currentMeta.label}</h2>
                 <p className="text-xs sm:text-sm text-[#606062] mt-1">{currentMeta.subtitle}</p>
@@ -130,11 +131,11 @@ export function CalculatorsPage() {
 
           {/* Active Calculator */}
           <div>
+            {activeTab === 'three-bucket' && <ThreeBucketCalculator />}
             {activeTab === 'sip' && <SIPCalculator />}
             {activeTab === 'sip-delay' && <SIPDelayCalculator />}
             {activeTab === 'retirement' && <RetirementCalculator />}
             {activeTab === 'education' && <EducationCalculator />}
-            {activeTab === 'three-bucket' && <ThreeBucketCalculator />}
           </div>
 
           {/* Regulatory Note */}
