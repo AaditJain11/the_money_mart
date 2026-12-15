@@ -38,13 +38,19 @@ export const OFFICES = [
   {
     name: 'Lower Parel Office',
     address: 'B/446, 447 Lodha Signet, Senapati Bapat Marg, Lower Parel, Mumbai - 400013',
-    phones: ['7208937882', '7208937881'],
+    phones: ['+91 7208937882', '+91 7208937881'],
+    displayList: ['7208937882', '7208937881'],
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=The+Money+Mart,+B/446,+447+Lodha+Signet,+Senapati+Bapat+Marg,+Lower+Parel,+Mumbai+400013',
   },
   {
     name: 'Santacruz Office',
     address: '6/45, Old Anand Nagar, Near Lions Medical Center, Off W. Exp. Highway, Santacruz East, Mumbai - 400055',
     phones: ['+91 22 61588921', '+91 22 61588922', '+91 22 61588923'],
+    displayList: ['+91 22 61588921', '+91 22 61588922', '+91 22 61588923'],
     displayPhones: '+91 22 61588921 / 22 / 23',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=6/45,+Old+Anand+Nagar,+Near+Lions+Medical+Center,+Santacruz+East,+Mumbai+400055',
   },
 ];
 

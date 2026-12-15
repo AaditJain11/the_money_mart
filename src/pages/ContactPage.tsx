@@ -1,7 +1,11 @@
 import { FormEvent, useState } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone, Send, User } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Mail, MapPin, Phone, Send, User } from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader';
 import { LEADERSHIP_CONTACTS, OFFICES, SITE_META } from '../data/siteData';
+
+function toTelHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`;
+}
 
 export function ContactPage() {
   const [name, setName] = useState('');
@@ -36,17 +40,49 @@ export function ContactPage() {
               {OFFICES.map((office) => (
                 <div
                   key={office.name}
-                  className="bg-[#FAFAFB] rounded-2xl border border-gray-200/80 p-5 space-y-2.5"
+                  className="bg-[#FAFAFB] rounded-xl border border-gray-200/80 p-5 space-y-3"
                 >
-                  <div className="flex items-center gap-2 font-bold text-[#1E1E24]">
-                    <MapPin className="w-4 h-4 text-[#EC268F]" />
-                    {office.name}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 font-bold text-[#1E1E24]">
+                      <MapPin className="w-4 h-4 text-[#EC268F]" />
+                      {office.name}
+                    </div>
+                    <a
+                      href={office.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-gray-200 hover:border-[#EC268F] text-xs font-semibold text-[#EC268F] transition-colors shrink-0"
+                    >
+                      Google Maps
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
                   </div>
-                  <p className="text-sm text-[#606062] leading-relaxed">{office.address}</p>
-                  <p className="text-sm font-semibold text-[#1E1E24] flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-[#EC268F]" />
-                    {office.displayPhones ?? office.phones.join(' / ')}
-                  </p>
+
+                  <a
+                    href={office.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-sm text-[#606062] hover:text-[#1E1E24] leading-relaxed transition-colors"
+                  >
+                    {office.address}
+                  </a>
+
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-[#1E1E24]">
+                    <Phone className="w-4 h-4 text-[#EC268F] shrink-0" />
+                    {office.phones.map((num, idx) => (
+                      <span key={num} className="inline-flex items-center gap-2">
+                        <a
+                          href={toTelHref(num)}
+                          className="hover:text-[#EC268F] hover:underline transition-colors"
+                        >
+                          {office.displayList[idx] ?? num}
+                        </a>
+                        {idx < office.phones.length - 1 && (
+                          <span className="text-gray-300 font-normal">/</span>
+                        )}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
@@ -64,7 +100,15 @@ export function ContactPage() {
                       <User className="w-4 h-4 text-[#EC268F]" />
                       {c.name}
                     </div>
-                    <p className="text-xs text-[#606062] pl-6">Phone: {c.phone}</p>
+                    <p className="text-xs text-[#606062] pl-6">
+                      Phone:{' '}
+                      <a
+                        href={toTelHref(c.phone)}
+                        className="font-semibold text-[#1E1E24] hover:text-[#EC268F] hover:underline transition-colors"
+                      >
+                        {c.phone}
+                      </a>
+                    </p>
                     {c.email && (
                       <a
                         href={`mailto:${c.email}`}
