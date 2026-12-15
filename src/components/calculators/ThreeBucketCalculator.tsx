@@ -153,7 +153,7 @@ function ScheduleAccordion({
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-200 bg-white hover:border-[#EC268F] text-xs font-semibold text-[#1E1E24] hover:text-[#EC268F] disabled:opacity-40 transition-colors"
         >
           <Download className="w-3.5 h-3.5" />
-          Download CSV
+          Download Schedule
         </button>
       </div>
 
@@ -314,7 +314,7 @@ export function ThreeBucketCalculator() {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#EC268F] hover:bg-[#CE1B7A] text-white text-xs font-semibold disabled:opacity-40 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
-            Download Cashflow CSV
+            Download Cashflow
           </button>
         </div>
       </div>
