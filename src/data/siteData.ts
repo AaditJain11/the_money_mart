@@ -58,42 +58,42 @@ export const CORE_SERVICES = [
   {
     id: 'mutual-funds',
     title: 'Mutual Funds',
-    shortDesc: 'Diversified, professionally managed mutual fund schemes tailored to your long-term wealth goals.',
+    shortDesc: 'Diversified, professionally managed portfolios aligned with your goals.',
     path: '/services/mutual-funds',
     iconName: 'TrendingUp' as const,
   },
   {
     id: 'life-insurance',
     title: 'Life Insurance',
-    shortDesc: 'Comprehensive protection against premature loss, retirement income gaps, and critical illness.',
+    shortDesc: 'Protection for your family, retirement income, and health milestones.',
     path: '/services/life-insurance',
     iconName: 'ShieldCheck' as const,
   },
   {
     id: 'general-insurance',
     title: 'General Insurance',
-    shortDesc: 'Health, motor, home, office, travel, liability, and group insurance protection.',
+    shortDesc: 'Health, motor, home, office, travel, and group protection.',
     path: '/services/general-insurance',
     iconName: 'Umbrella' as const,
   },
   {
     id: 'equity',
     title: 'Direct Equity & PMS',
-    shortDesc: 'Advisory-based equity investing, Stock SIPs, Depository Services, and APMI-registered PMS.',
+    shortDesc: 'Advisory-based equity investing, Stock SIPs, and APMI-registered PMS.',
     path: '/services/equity',
     iconName: 'BarChart3' as const,
   },
   {
     id: 'fixed-income',
     title: 'Deposits & Fixed Income',
-    shortDesc: 'Corporate Fixed Deposits, Non-Convertible Debentures, Capital Gain & Tax-Free Bonds.',
+    shortDesc: 'Corporate FDs, NCDs, Capital Gain Bonds, and Tax-Free Bonds.',
     path: '/services/fixed-income',
     iconName: 'Landmark' as const,
   },
   {
     id: 'portfolio-login',
     title: 'Portfolio Login',
-    shortDesc: 'Track your live holdings, SIPs, asset allocation, and capital gains reports anytime.',
+    shortDesc: 'Track holdings, SIPs, and capital gains reports anytime.',
     path: SITE_META.portfolioLoginAppUrl,
     external: true,
     iconName: 'LayoutDashboard' as const,
@@ -153,83 +153,56 @@ export const EDUCATE_LINKS = [
   },
 ];
 
-export const TESTIMONIALS = [
-  {
-    name: 'Mr. Sanket Dange',
-    role: 'General Manager Projects, WNS Global Services',
-    quote:
-      'I have benefited with their (The Money Mart) competency and financial wisdom that progressed dramatically in wealth collection. Hopefully will continue on same path and progress more!!! Surely recommend anyone to grow on personal financial growth!!',
-  },
-  {
-    name: 'Mr. Nirav Nagada',
-    role: 'Assistant Manager - PWC',
-    quote:
-      'I wanted to start investment via mutual funds but didnt had much idea about how to go about it. Than, my wife got an opportunity to interact with Binoli and we knew that we have trusted financial advisor / planner who will guide us to reach our financial goals. The journey is almost 7-8 years old now and she has not given us any chance to complaint about anything. Binoli and her team is always available to assist for any type of queries and advise. Binoli is a SME - Subject Matter Expert in her areas.',
-  },
-  {
-    name: 'Ms. Farzeen Khan',
-    role: 'Creative Producer',
-    quote:
-      'As someone who has always been intimidated by money, finance and all things numbers, saving anything has always been close to impossible for me. Finding Binoli was a Godsend. We had an in depth consultation initially, following which we set up regular payments in mutual funds. Barely 6 months later, for the first time in my life I have some kind of savings, which feels great. They are also very reasonably priced. Would definitely recommend.',
-  },
-  {
-    name: 'Ms. Ishira Kumar',
-    role: 'Food Stylist & Photographer',
-    quote:
-      'Having worked with fund managers from big banks before, I was extremely happy with Binoli and The Money Mart. Personalised attention, from a fund manager who understood exactly what I wanted. As an inexperienced investor, I am constantly amazed by the patience with which they explain (and re-explain) everything to me, going far beyond the job requirement. Advice is given readily and happily, with zero expectations and demands, and at a moments notice. Every call is answered, and every message is met with a prompt reply. Also, the excellent returns are the proof of the pudding, of a highly effective and capable team. 5 stars, A+ from me! Thank you!',
-  },
-  {
-    name: 'Mr. Manthan Davda',
-    role: 'Key Account Manager, IQVIA Consulting and Information Services India Pvt Ltd',
-    quote:
-      'The Money Mart name inspires trust and customer focus. Have always helped me in managing my portfolio in the best way and given me the correct guidance whenever required. Also best thing is the team is always just a call and message away and very very helpful. I was a young investor when I came to The Money Mart and they have taken excellent care of my financial requirements.',
-  },
-  {
-    name: 'Sujata Bhide',
-    role: 'Homemaker',
-    quote:
-      'Binoli is wonderful and is able to explain the nuances of various investing mechanisms in very simple language which is very helpful.',
-  },
-];
-
 export const TEAM_FOUNDERS = [
   {
     name: 'Binoli Jain',
-    title: 'Founder & Chief Emotions Officer',
-    bio: 'Binoli has over 20 years of experience managing client portfolios in the Indian capital markets. She\'s the "Chief Emotions Officer", as she specializes in understanding clients\' emotions, deciphering profiles, and assisting in the selection of the right financial products. She believes in two strong principles — wise asset allocation and investing with a conscience.',
+    title: 'Founder · Chief Emotions Officer',
+    bio: 'Over 20 years managing client portfolios in Indian capital markets, specializing in asset allocation, understanding investor psychology, and investing with a conscience.',
     linkedin: 'https://www.linkedin.com/in/binoli-dodhiwala-jain',
+    photo: '/images/team/binoli.jpg',
     initials: 'BJ',
   },
   {
     name: 'Kushal Shah',
     title: 'Founder',
-    bio: 'Kushal has worked in the financial services industry for over 16 years. Kushal is an entrepreneur with expertise in insurance, finance, and investments, helping individuals and businesses make smarter financial decisions. With a deep understanding of wealth creation, risk management, and financial discipline, he believes in balancing strategic investments with a fulfilling lifestyle.',
+    bio: 'Over 16 years in financial services with expertise in insurance, finance, and wealth creation—helping individuals and businesses build disciplined portfolios.',
     linkedin: 'https://www.linkedin.com/in/kushal-shah-2b031a1a',
+    photo: '/images/team/kushal.jpg',
     initials: 'KS',
   },
   {
     name: 'Ankit Jain',
     title: 'Founder',
-    bio: 'With over a decade of experience in the mutual fund industry, Ankit brings deep market insight, strong leadership, and a people-first approach. A Bachelor of Commerce graduate, he has worked with leading asset managers like DSP and PGIM, where he led sales teams and supported business growth. Known for his hands-on style and strong distributor relationships, he blends strategic thinking with practical execution to create long-term value for clients and partners.',
+    bio: 'Over a decade in the mutual fund industry including leadership roles at DSP and PGIM, blending strategic market insight with hands-on client execution.',
     linkedin: 'https://www.linkedin.com/in/ankit-jain-a1956437',
+    photo: '/images/team/ankit.jpg',
     initials: 'AJ',
   },
 ];
 
 export const RELATIONSHIP_MANAGERS = [
-  'Hitesh Govale',
-  'Dumpy Gangar',
-  'Atul Gohel',
-  'Harsh Salvi',
-  'Parin Vora',
-  'Nandini Karani',
-  'Parth Purohit',
-  'Pooja Jakhariya',
+  { name: 'Hitesh Govale', photo: '/images/team/hitesh.jpg' },
+  { name: 'Dumpy Gangar', photo: '/images/team/dumpy.jpg' },
+  { name: 'Atul Gohel', photo: '/images/team/atul.jpg' },
+  { name: 'Harsh Salvi', photo: '/images/team/harsh.jpg' },
+  { name: 'Parin Vora', photo: '/images/team/parin.jpg' },
+  { name: 'Nandini Karani', photo: '/images/team/nandini.jpg' },
+  { name: 'Parth Purohit', photo: '/images/team/parth.jpg' },
+  { name: 'Pooja Jakhariya', photo: '/images/team/pooja_j.jpg' },
 ];
 
-export const OPERATIONS_TEAM = ['Pooja Girhe', 'Divya Patel', 'Glazy Fernandes', 'Surendra Kumar'];
+export const OPERATIONS_TEAM = [
+  { name: 'Pooja Girhe', photo: '/images/team/pooja.jpg' },
+  { name: 'Divya Patel', photo: '/images/team/divya.jpg' },
+  { name: 'Glazy Fernandes', photo: '/images/team/glazy.jpg' },
+  { name: 'Surendra Kumar', photo: '/images/team/surendra.jpg' },
+];
 
-export const FOOT_SOLDIERS = ['Tukaram Jadhav', 'Abhishek Khapane', 'Archana Mandavkar'];
+export const FOOT_SOLDIERS = [
+  { name: 'Tukaram Jadhav', photo: '/images/team/tukaram.jpg' },
+  { name: 'Abhishek Khapane', photo: '/images/team/abhishek.jpg' },
+  { name: 'Archana Mandavkar', photo: '/images/team/archana.jpg' },
+];
 
 export const IAP_TOPICS = [
   'Financial Advisory',

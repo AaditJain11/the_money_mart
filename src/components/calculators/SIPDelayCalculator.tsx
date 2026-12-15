@@ -140,7 +140,7 @@ export function SIPDelayCalculator() {
         {/* Side-by-Side Comparison */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="bg-white rounded-2xl border-2 border-[#EC268F]/30 p-5 shadow-sm">
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FDF2F8] text-[#EC268F] text-xs font-bold">
+            <span className="inline-block px-2.5 py-1 rounded-md bg-[#FDF2F8] text-[#EC268F] text-xs font-bold">
               If Started Today
             </span>
             <p className="text-2xl font-extrabold text-[#1E1E24] tabular-nums mt-3">
@@ -161,7 +161,7 @@ export function SIPDelayCalculator() {
           </div>
 
           <div className="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-sm">
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-[#606062] text-xs font-bold">
+            <span className="inline-block px-2.5 py-1 rounded-md bg-gray-100 text-[#606062] text-xs font-bold">
               If Delayed by {safeDelay} Months
             </span>
             <p className="text-2xl font-extrabold text-[#606062] tabular-nums mt-3">

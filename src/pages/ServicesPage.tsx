@@ -15,31 +15,31 @@ import { ALL_SOLUTIONS, INSURANCE_PRODUCTS, SITE_META } from '../data/siteData';
 const SERVICE_CARDS = [
   {
     title: 'Mutual Funds & SIF',
-    desc: 'Goal-aligned equity, hybrid, debt mutual fund portfolios and Specialised Investment Funds (SIF) built via disciplined SIPs and asset allocation.',
+    desc: 'Goal-aligned equity, hybrid, debt mutual funds and Specialised Investment Funds.',
     to: '/services/mutual-funds',
     icon: TrendingUp,
   },
   {
     title: 'Life Insurance',
-    desc: 'Term plans, whole life, endowment, annuity, and family income protection tailored to cover life milestones.',
+    desc: 'Term plans, whole life, endowment, and retirement annuity coverage.',
     to: '/services/life-insurance',
     icon: ShieldCheck,
   },
   {
     title: 'General Insurance',
-    desc: 'Comprehensive health, motor, travel, home, office, liability, and group coverage to shield your assets.',
+    desc: 'Health, motor, travel, home, office, liability, and group policies.',
     to: '/services/general-insurance',
     icon: Umbrella,
   },
   {
     title: 'Direct Equity & PMS',
-    desc: 'Primary & secondary market advisory, Stock SIPs, depository services, and APMI-registered Portfolio Management Services.',
+    desc: 'Advisory equity, Stock SIPs, depository services, and APMI PMS.',
     to: '/services/equity',
     icon: BarChart3,
   },
   {
     title: 'Deposits & Fixed Income',
-    desc: 'Corporate Fixed Deposits, Non-Convertible Debentures, Capital Gain Exemption Bonds, and fixed-income instruments.',
+    desc: 'Corporate Fixed Deposits, NCDs, and Capital Gain Exemption Bonds.',
     to: '/services/fixed-income',
     icon: Landmark,
   },
@@ -49,52 +49,50 @@ export function ServicesPage() {
   return (
     <div>
       <PageHeader
-        badge="Wealth & Protection Suite"
+        badge="Wealth & Protection"
         title="Our Services"
-        subtitle="We provide a wide range of investment and protection solutions tailored to your goals, risk profile, and time horizon."
+        subtitle="Tailored investment and protection solutions across asset classes."
         breadcrumb="Services"
       />
 
-      <section className="py-14 sm:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
-          {/* Core Service Detail Links */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="py-12 sm:py-14 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {SERVICE_CARDS.map((card) => {
               const Icon = card.icon;
               return (
                 <Link
                   key={card.to}
                   to={card.to}
-                  className="bg-white rounded-2xl border border-gray-200/90 p-6 hover:border-[#EC268F]/50 hover:shadow-lg transition-all group flex flex-col justify-between"
+                  className="bg-white rounded-xl border border-gray-200/90 p-5 hover:border-[#EC268F]/50 hover:shadow-md transition-all group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-2xl bg-[#FDF2F8] text-[#EC268F] flex items-center justify-center mb-4 group-hover:bg-[#EC268F] group-hover:text-white transition-colors">
-                      <Icon className="w-6 h-6" />
+                    <div className="w-11 h-11 rounded-lg bg-[#FDF2F8] text-[#EC268F] flex items-center justify-center mb-3.5 group-hover:bg-[#EC268F] group-hover:text-white transition-colors">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <h2 className="text-lg font-bold text-[#1E1E24] group-hover:text-[#EC268F]">
+                    <h2 className="text-base font-bold text-[#1E1E24] group-hover:text-[#EC268F]">
                       {card.title}
                     </h2>
-                    <p className="text-sm text-[#606062] mt-2 leading-relaxed">{card.desc}</p>
+                    <p className="text-sm text-[#606062] mt-1.5 leading-relaxed">{card.desc}</p>
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#EC268F]">
-                    Explore Details <ArrowRight className="w-3.5 h-3.5" />
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#EC268F]">
+                    Explore <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </Link>
               );
             })}
           </div>
 
-          {/* Complete Offerings & Insurance Matrix */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="bg-[#F7F7F9] rounded-3xl border border-gray-200/80 p-7 sm:p-8">
-              <h3 className="text-xl font-extrabold text-[#1E1E24] mb-5">
-                Solutions Provided by The Money Mart
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-[#F7F7F9] rounded-2xl border border-gray-200/80 p-6">
+              <h3 className="text-lg font-extrabold text-[#1E1E24] mb-4">
+                Solutions We Offer
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-2.5">
                 {ALL_SOLUTIONS.map((sol) => (
                   <li
                     key={sol}
-                    className="bg-white rounded-xl border border-gray-200/70 px-4 py-3 flex items-center gap-3 text-sm font-semibold text-[#1E1E24]"
+                    className="bg-white rounded-lg border border-gray-200/70 px-4 py-2.5 flex items-center gap-2.5 text-sm font-medium text-[#1E1E24]"
                   >
                     <CheckCircle2 className="w-4 h-4 text-[#EC268F] shrink-0" />
                     {sol}
@@ -103,16 +101,16 @@ export function ServicesPage() {
               </ul>
             </div>
 
-            <div className="bg-white rounded-3xl border border-gray-200/90 p-7 sm:p-8 flex flex-col justify-between">
+            <div className="bg-white rounded-2xl border border-gray-200/90 p-6 flex flex-col justify-between">
               <div>
-                <h3 className="text-xl font-extrabold text-[#1E1E24] mb-5">
-                  Insurance Products We Deal In
+                <h3 className="text-lg font-extrabold text-[#1E1E24] mb-4">
+                  Insurance Products
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {INSURANCE_PRODUCTS.map((prod) => (
                     <div
                       key={prod}
-                      className="rounded-xl bg-[#FDF2F8]/70 border border-[#EC268F]/15 px-4 py-3 text-sm font-medium text-[#1E1E24]"
+                      className="rounded-lg bg-[#FDF2F8]/70 border border-[#EC268F]/15 px-3.5 py-2.5 text-sm font-medium text-[#1E1E24]"
                     >
                       {prod}
                     </div>
@@ -120,7 +118,7 @@ export function ServicesPage() {
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
                 <a
                   href={SITE_META.eBrochureUrl}
                   target="_blank"
@@ -128,11 +126,11 @@ export function ServicesPage() {
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#EC268F] hover:underline"
                 >
                   <FileText className="w-4 h-4" />
-                  Download E-Brochure (PDF)
+                  Download E-Brochure
                 </a>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#EC268F] hover:bg-[#CE1B7A] text-white text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#EC268F] hover:bg-[#CE1B7A] text-white text-sm font-semibold transition-colors"
                 >
                   Talk to Our Team
                 </Link>
